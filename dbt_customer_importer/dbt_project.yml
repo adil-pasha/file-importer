@@ -5,11 +5,19 @@ config-version: 2
 profile: 'dbt_customer_importer'
 
 model-paths: ["models"]
+seed-paths: ["seeds"]
 test-paths: ["tests"]
 target-path: "target"
 clean-targets:
   - "target"
   - "dbt_packages"
+
+seeds:
+  dbt_customer_importer:
+    city_aliases:
+      +column_types:
+        alias: varchar
+        canonical_city: varchar
 
 models:
   dbt_customer_importer:

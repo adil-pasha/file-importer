@@ -4,30 +4,30 @@ Source: Regional CRM - Do not distribute,,,,
 ,,,,
 ప్రారంభ తేదీ,టెలిఫోన్,సభ్యుని పేరు,ప్రాంతం,నమోదిత ఈమెయిల్
 14-10-2023,null,Kiran Kulkarni,Indore,
-20 Sep 2026,80062-94206,Shruti Shetty,Kochi,Shruti.Shetty78@Example.Org
-29-12-2025,917005720266,Lakshmi Mehta,Visakhapatnam,lakshmi.mehta713@example.org
+20 Sep 2026,80062-94206,Shruti Shetty,Cochin,Shruti.Shetty78@Example.Org
+29-12-2025,917005720266,Lakshmi Mehta,Vizag,lakshmi.mehta713@example.org
 2026-11-14,09009262213,Ramesh Patel,Lucknow,RAMESH.PATEL18@EXAMPLE.COM
 2024-05-15,916003029559,Omkar Gowda,Vijayawada, Omkar.Gowda239@Example.Org 
-05 Apr 2023,7006302750.0,Rekha Nair,Kolkata,rekha.nair1@example.com
+05 Apr 2023,7006302750.0,Rekha Nair,Calcutta,rekha.nair1@example.com
 2023-05-17,   ,   ,Nagpur,None
 16 Dec 2024,917002259206,Sneha Bose,Visakhapatnam,sneha.bose908@example.com
-2023-02-09,08007846790,Vidya Singh,Coimbatore,vidya.singh780@example.net
-2023-07-07,70031-29003,N/A,Pune,Pooja.Pandey131@Example.Org
+2023-02-09,08007846790,Vidya Singh,CBE,vidya.singh780@example.net
+2023-07-07,70031-29003,N/A,Poona,Pooja.Pandey131@Example.Org
 29 Aug 2024,6006464196.0,Omkar Banerjee,Kolkata,Omkar.Banerjee133@Example.Net
 2026-06-26,7009208814.0,Madhav Pandey,Bengaluru,madhav.pandey789@example.com
 2025-04-04,918003761851,Rahul Shetty,Bhopal,rahul.shetty987@example.net
 21 Sep 2026,06001368410,Ishita Desai,N/A, ishita.desai195@example.com 
 04-08-2025,917006418398,Vidya Kulkarni,Vijayawada, vidya.kulkarni116@example.org 
-2023-05-27,+91-8009205922,Varun Reddy,Hyderabad,Varun.Reddy293@Example.Net
+2023-05-27,+91-8009205922,Varun Reddy,Secunderabad,Varun.Reddy293@Example.Net
 2026-08-10,+91-6006178159,Farhan Das,Bhopal,farhan.das594@example.org
 2023-07-18,60061-99530,Swathi Kulkarni,N/A,swathi.kulkarni397@example.org
 14-10-2025,917009685195,Harish Sharma,Nagpur,harish.sharma807@example.com
-31-01-2026,9000505243.0,Jatin Prasad,Ahmedabad,jatin.prasad921@example.net
+31-01-2026,9000505243.0,Jatin Prasad,Amdavad,jatin.prasad921@example.net
 22-03-2025,+91-8000005328, Rohan Sharma ,Bhopal,ROHAN.SHARMA199@EXAMPLE.ORG
 14 May 2025,09002831800,Vikram Mishra,Vijayawada,VIKRAM.MISHRA897@EXAMPLE.COM
-2023-02-07,N/A,Arjun Patel,Delhi,arjun.patel924@example.net
+2023-02-07,N/A,Arjun Patel,New Delhi,arjun.patel924@example.net
 TBD,06002987787,Aarav Verma,, aarav.verma852@example.com 
-2025-07-15,+91-8006632956,Manish Naidu,Pune,N/A
+2025-07-15,+91-8006632956,Manish Naidu,Poona,N/A
 05-07-2024,80092-05922,Pooja Gowda,Lucknow, pooja.gowda466@example.org 
 2026-04-11,916008536988,Lakshmi Menon,Lucknow,lakshmi.menon390@example.com
 2025-11-04,918009591257,Rahul Banerjee,Mysuru,   
@@ -36,21 +36,21 @@ TBD,06002987787,Aarav Verma,, aarav.verma852@example.com
 2025-12-30,-,Suresh Sharma,Chandigarh,suresh.sharma280@example.com
 19 Mar 2026,+91-7008458130,Varun Patel,Bhopal, Varun.Patel899@Example.Net 
 19-05-2024,916003277264,,Bhopal,chaitanya.gowda658@example.net
-2024-08-11,80013-83507,na,Chennai, Sakshi.Joshi993@Example.Com 
+2024-08-11,80013-83507,na,Madras, Sakshi.Joshi993@Example.Com 
 20 Jun 2024,null,Vidya Rao, Coimbatore ,Vidya.Rao755@Example.Net
 15-06-2025,90074-72966,Yash Prasad,Bengaluru,YASH.PRASAD312@EXAMPLE.NET
 13-11-2025,80011-22121,Karthik Mishra,Lucknow, karthik.mishra768@example.org 
 2025-03-26,+91-7008269299,Uma Sharma,-,Uma.Sharma62@Example.Com
-31-08-2023,07004509286, Varun Sharma ,Pune,   
+31-08-2023,07004509286, Varun Sharma ,Poona,   
 07 Oct 2023,8005539460.0,Yash Kapoor,Lucknow,yash.kapoor756@example.org
 02 Jun 2026,916002763328,Varun Mishra,Surat,varun.mishra904@example.com
 26-03-2025,07008269299,uma sharma,None,uma.sharma.alt72@example.com
-2026-10-11,919008548806,Divya Banerjee, Chennai ,DIVYA.BANERJEE313@EXAMPLE.ORG
-2024-12-16,918003392188,Suresh Saxena,Ahmedabad, suresh.saxena995@example.net 
+2026-10-11,919008548806,Divya Banerjee, MAA ,DIVYA.BANERJEE313@EXAMPLE.ORG
+2024-12-16,918003392188,Suresh Saxena,Amdavad, suresh.saxena995@example.net 
 09-03-2026,70029-48314,Chaitanya Verma,Surat, chaitanya.verma498@example.net 
-08-04-2023,06002600136,Neha Nair,Hyderabad, Neha.Nair910@Example.Org 
-08-04-2023,06002600136,Neha Nair,Hyderabad, Neha.Nair910@Example.Org 
-15-05-2025,09008750677,Ishita Das,Delhi,ishita.das98@example.org
+08-04-2023,06002600136,Neha Nair,Secunderabad, Neha.Nair910@Example.Org 
+08-04-2023,06002600136,Neha Nair,Secunderabad, Neha.Nair910@Example.Org 
+15-05-2025,09008750677,Ishita Das,NCR,ishita.das98@example.org
 22-07-2024,null,Tejas Prasad,Mysuru, Tejas.Prasad609@Example.Net 
 2023-04-08,N/A,  Neha Nair  ,Hyderabad,NEHA.NAIR910@EXAMPLE.ORG
 2024-06-06,60070-80897,Vikram Naidu,Coimbatore,VIKRAM.NAIDU703@EXAMPLE.ORG

@@ -1,0 +1,13 @@
+version: 2
+
+seeds:
+  - name: city_aliases
+    description: "Mapping of lowercase Indian city aliases/old names/abbreviations to canonical city names."
+    columns:
+      - name: alias
+        tests:
+          - not_null
+          - unique
+      - name: canonical_city
+        tests:
+          - not_null

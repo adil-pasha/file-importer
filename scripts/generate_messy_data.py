@@ -17,6 +17,7 @@ import json
 import random
 import re
 import shutil
+import zlib
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -61,6 +62,21 @@ CITIES = [
     "Visakhapatnam", "Vijayawada", "Nagpur", "Coimbatore", "Surat", "Bhopal",
     "Chandigarh", "Mysuru",
 ]
+
+CITY_RAW_ALIASES: dict[str, list[str]] = {
+    "Bengaluru": ["Bangalore", "BLR", "Bengalore", "Banglore"],
+    "Mumbai": ["Bombay", "BOM", "Mumbai City"],
+    "Chennai": ["Madras", "MAA"],
+    "Kolkata": ["Calcutta", "CCU"],
+    "Delhi": ["New Delhi", "Delhi NCR", "NCR"],
+    "Mysuru": ["Mysore"],
+    "Visakhapatnam": ["Vizag"],
+    "Kochi": ["Cochin"],
+    "Pune": ["Poona"],
+    "Hyderabad": ["Hyd", "Secunderabad"],
+    "Ahmedabad": ["Ahmd", "Amdavad"],
+    "Coimbatore": ["CBE"],
+}
 
 FAKE_EMAIL_DOMAINS = ["example.com", "example.org", "example.net"]
 
@@ -494,6 +510,7 @@ def render_raw_row(
     rec: dict[str, Any],
     profile: FileProfile,
     rng: random.Random,
+    extra_rng: random.Random | None = None,
 ) -> tuple[dict[str, Any], dict[str, str | None]]:
     """Return (raw_cell_dict, canonical_expected_dict)."""
     raw: dict[str, Any] = {}
@@ -539,12 +556,15 @@ def render_raw_row(
         raw["city"] = rng.choice(PLACEHOLDER_CHOICES)
         canonical["city"] = None
     else:
+        city_val = rec["city"]
+        if extra_rng is not None and city_val in CITY_RAW_ALIASES and extra_rng.random() < 0.45:
+            city_val = extra_rng.choice(CITY_RAW_ALIASES[city_val])
         raw["city"] = (
-            add_noise_to_text(rec["city"], rng, allow_case=False)
+            add_noise_to_text(city_val, rng, allow_case=False)
             if profile.add_whitespace_noise and rng.random() < 0.30
-            else rec["city"]
+            else city_val
         )
-        canonical["city"] = normalize_city(raw["city"])
+        canonical["city"] = rec["city"]
 
     # joined_on
     if rec["joined_on"] is None:
@@ -632,8 +652,9 @@ def build_dataset_rows(
     rng.shuffle(all_records)
 
     # Build rendered rows (keeping exact duplicate raw copies handy)
+    extra_rng = random.Random(zlib.crc32(profile.file_id.encode("utf-8")) + 101)
     rendered_pairs: list[tuple[dict[str, Any], dict[str, str | None]]] = [
-        render_raw_row(r, profile, rng) for r in all_records
+        render_raw_row(r, profile, rng, extra_rng=extra_rng) for r in all_records
     ]
 
     # Candidate valid originals for duplicates (keep email/phone presence accurate)

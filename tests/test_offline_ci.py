@@ -234,6 +234,58 @@ class TestDbtPipeline(unittest.TestCase):
             finally:
                 con.close()
 
+    def test_city_aliases_seed_normalization(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_db = Path(tmp) / "cities.duckdb"
+            con = duckdb.connect(str(tmp_db))
+            con.execute(
+                "CREATE TABLE mapped_customers (_source_file VARCHAR, _source_row INTEGER, full_name VARCHAR, phone VARCHAR, email VARCHAR, city VARCHAR, joined_on VARCHAR)"
+            )
+            sample_rows = [
+                ("alias.csv", 2, "User One", "9000000001", "u1@example.com", "Bangalore", "2025-01-10"),
+                ("alias.csv", 3, "User Two", "9000000002", "u2@example.com", "  BLR ", "2025-01-11"),
+                ("alias.csv", 4, "User Three", "9000000003", "u3@example.com", "Bombay", "2025-01-12"),
+                ("alias.csv", 5, "User Four", "9000000004", "u4@example.com", "Madras", "2025-01-13"),
+                ("alias.csv", 6, "User Five", "9000000005", "u5@example.com", "Calcutta", "2025-01-14"),
+                ("alias.csv", 7, "User Six", "9000000006", "u6@example.com", "New Delhi", "2025-01-15"),
+                ("alias.csv", 8, "User Seven", "9000000007", "u7@example.com", "Mysore", "2025-01-16"),
+                ("alias.csv", 9, "User Eight", "9000000008", "u8@example.com", "Vizag", "2025-01-17"),
+                ("alias.csv", 10, "User Nine", "9000000009", "u9@example.com", "Cochin", "2025-01-18"),
+                ("alias.csv", 11, "User Ten", "9000000010", "u10@example.com", "Shimla", "2025-01-19"),
+            ]
+            con.executemany("INSERT INTO mapped_customers VALUES (?, ?, ?, ?, ?, ?, ?)", sample_rows)
+            con.close()
+
+            env = os.environ.copy()
+            env["DBT_DUCKDB_PATH"] = str(tmp_db)
+            proc = subprocess.run(
+                [
+                    sys.executable, "-m", "dbt.cli.main", "build",
+                    "--project-dir", str(DBT_DIR),
+                    "--profiles-dir", str(DBT_DIR),
+                    "--log-path", str(Path(tmp) / "logs"),
+                    "--target-path", str(Path(tmp) / "target"),
+                ],
+                env=env, capture_output=True, text=True, cwd=str(ROOT_DIR),
+            )
+            self.assertEqual(proc.returncode, 0, proc.stdout + "\n" + proc.stderr)
+
+            con = duckdb.connect(str(tmp_db), read_only=True)
+            try:
+                got = dict(con.execute("SELECT full_name, city FROM final_customers").fetchall())
+                self.assertEqual(got["User One"], "Bengaluru")
+                self.assertEqual(got["User Two"], "Bengaluru")
+                self.assertEqual(got["User Three"], "Mumbai")
+                self.assertEqual(got["User Four"], "Chennai")
+                self.assertEqual(got["User Five"], "Kolkata")
+                self.assertEqual(got["User Six"], "Delhi")
+                self.assertEqual(got["User Seven"], "Mysuru")
+                self.assertEqual(got["User Eight"], "Visakhapatnam")
+                self.assertEqual(got["User Nine"], "Kochi")
+                self.assertEqual(got["User Ten"], "Shimla")
+            finally:
+                con.close()
+
 
 class TestStreamlitAppSmoke(unittest.TestCase):
     def test_app_renders_without_api_key(self) -> None:

@@ -139,30 +139,48 @@ date_classified as (
 )
 
 select
-    *,
+    dc._source_file,
+    dc._source_row,
+    dc.row_key,
+    dc.full_name_raw,
+    dc.phone_raw,
+    dc.email_raw,
+    dc.city_raw,
+    dc.joined_on_raw,
+    dc.full_name,
+    dc.phone,
+    dc.email,
+    coalesce(ca.canonical_city, dc.city) as city,
+    dc.joined_on_text,
+    dc.date_kind,
+    dc.date_sep,
+    dc.date_part1,
+    dc.date_part2,
     case
-        when date_kind in ('numeric_slash', 'numeric_dash') then
+        when dc.date_kind in ('numeric_slash', 'numeric_dash') then
             case
-                when date_part1 > 12 and date_part2 between 1 and 12
+                when dc.date_part1 > 12 and dc.date_part2 between 1 and 12
                     and (
                         case
-                            when date_sep = '/' then try_strptime(joined_on_text, '%d/%m/%Y')
-                            else try_strptime(joined_on_text, '%d-%m-%Y')
+                            when dc.date_sep = '/' then try_strptime(dc.joined_on_text, '%d/%m/%Y')
+                            else try_strptime(dc.joined_on_text, '%d-%m-%Y')
                         end
                     ) is not null
                     then 'dmy'
-                when date_part2 > 12 and date_part1 between 1 and 12
+                when dc.date_part2 > 12 and dc.date_part1 between 1 and 12
                     and (
                         case
-                            when date_sep = '/' then try_strptime(joined_on_text, '%m/%d/%Y')
-                            else try_strptime(joined_on_text, '%m-%d-%Y')
+                            when dc.date_sep = '/' then try_strptime(dc.joined_on_text, '%m/%d/%Y')
+                            else try_strptime(dc.joined_on_text, '%m-%d-%Y')
                         end
                     ) is not null
                     then 'mdy'
-                when date_part1 = date_part2 and date_part1 between 1 and 12 then 'symmetric'
-                when date_part1 between 1 and 12 and date_part2 between 1 and 12 and date_part1 != date_part2 then 'ambiguous'
+                when dc.date_part1 = dc.date_part2 and dc.date_part1 between 1 and 12 then 'symmetric'
+                when dc.date_part1 between 1 and 12 and dc.date_part2 between 1 and 12 and dc.date_part1 != dc.date_part2 then 'ambiguous'
                 else 'invalid_parts'
             end
         else null
     end as date_evidence
-from date_classified
+from date_classified dc
+left join {{ ref('city_aliases') }} ca
+    on lower(dc.city) = ca.alias
