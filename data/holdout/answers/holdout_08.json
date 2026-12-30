@@ -1,0 +1,308 @@
+{
+  "file": "holdout_08.xlsx",
+  "split": "holdout",
+  "format": "xlsx",
+  "encoding": null,
+  "sheet_name": "Data",
+  "decoy_sheet": null,
+  "header_row_index": 4,
+  "title_rows_count": 3,
+  "header_language": "hi",
+  "column_mapping": {
+    "संपर्क नंबर": "phone",
+    "सदस्यता तिथि": "joined_on",
+    "पंजीकृत ईमेल": "email",
+    "सदस्य का नाम": "full_name",
+    "निवास शहर": "city"
+  },
+  "blank_columns": [
+    1
+  ],
+  "mess_features": [
+    "hindi_headers",
+    "title_rows",
+    "blank_columns",
+    "mixed_dates",
+    "mixed_phone_formats",
+    "duplicates",
+    "shared_phone_non_duplicates",
+    "missing_values",
+    "excel_native_dates"
+  ],
+  "counts": {
+    "rows_in": 42,
+    "accepted": 30,
+    "rejected": 6,
+    "duplicates": 6
+  },
+  "accepted_rows": [
+    {
+      "full_name": "Lakshmi Saxena",
+      "phone": "6001624860",
+      "email": "lakshmi.saxena11@example.org",
+      "city": "Lucknow",
+      "joined_on": "2025-07-08"
+    },
+    {
+      "full_name": "Lakshmi Rao",
+      "phone": "8002973239",
+      "email": null,
+      "city": "Jaipur",
+      "joined_on": "2023-03-23"
+    },
+    {
+      "full_name": "Madhav Shetty",
+      "phone": "6006805702",
+      "email": "madhav.shetty764@example.com",
+      "city": "Coimbatore",
+      "joined_on": "2025-08-28"
+    },
+    {
+      "full_name": "Madhav Iyer",
+      "phone": "6006023515",
+      "email": "madhav.iyer374@example.net",
+      "city": null,
+      "joined_on": "2023-05-26"
+    },
+    {
+      "full_name": "Harish Verma",
+      "phone": "8000252094",
+      "email": "harish.verma162@example.org",
+      "city": "Kolkata",
+      "joined_on": "2025-07-31"
+    },
+    {
+      "full_name": "Sakshi Verma",
+      "phone": null,
+      "email": "sakshi.verma605@example.net",
+      "city": "Chennai",
+      "joined_on": "2023-03-31"
+    },
+    {
+      "full_name": "Ishita Sharma",
+      "phone": "9004016933",
+      "email": "ishita.sharma529@example.com",
+      "city": "Jaipur",
+      "joined_on": "2024-08-23"
+    },
+    {
+      "full_name": "Lakshmi Verma",
+      "phone": "6006360502",
+      "email": "lakshmi.verma544@example.net",
+      "city": "Bengaluru",
+      "joined_on": "2026-08-18"
+    },
+    {
+      "full_name": "Yash Mishra",
+      "phone": "8000252094",
+      "email": "yash.mishra17@example.org",
+      "city": "Mumbai",
+      "joined_on": "2026-12-04"
+    },
+    {
+      "full_name": "Priya Rao",
+      "phone": "9001731671",
+      "email": null,
+      "city": null,
+      "joined_on": "2024-12-11"
+    },
+    {
+      "full_name": "Kiran Kapoor",
+      "phone": "7003946766",
+      "email": "kiran.kapoor894@example.com",
+      "city": "Vijayawada",
+      "joined_on": "2024-01-04"
+    },
+    {
+      "full_name": "Omkar Menon",
+      "phone": null,
+      "email": "omkar.menon646@example.com",
+      "city": null,
+      "joined_on": "2023-09-05"
+    },
+    {
+      "full_name": "Harish Das",
+      "phone": "6003923852",
+      "email": "harish.das140@example.com",
+      "city": "Ahmedabad",
+      "joined_on": "2026-11-05"
+    },
+    {
+      "full_name": "Vamsi Reddy",
+      "phone": "7003019220",
+      "email": "vamsi.reddy369@example.net",
+      "city": "Vijayawada",
+      "joined_on": "2025-09-28"
+    },
+    {
+      "full_name": "Uma Mehta",
+      "phone": "6005583445",
+      "email": "uma.mehta416@example.org",
+      "city": "Pune",
+      "joined_on": "2023-12-10"
+    },
+    {
+      "full_name": "Ishita Shetty",
+      "phone": "6008703686",
+      "email": "ishita.shetty308@example.org",
+      "city": "Pune",
+      "joined_on": "2026-07-28"
+    },
+    {
+      "full_name": "Lakshmi Joshi",
+      "phone": "6000530261",
+      "email": "lakshmi.joshi548@example.net",
+      "city": "Lucknow",
+      "joined_on": "2023-02-03"
+    },
+    {
+      "full_name": "Sameer Kapoor",
+      "phone": "7000645315",
+      "email": "sameer.kapoor962@example.net",
+      "city": "Nagpur",
+      "joined_on": null
+    },
+    {
+      "full_name": "Yash Rao",
+      "phone": "6005618335",
+      "email": "yash.rao622@example.net",
+      "city": "Coimbatore",
+      "joined_on": "2024-06-24"
+    },
+    {
+      "full_name": "Tanvi Das",
+      "phone": "9005224413",
+      "email": "tanvi.das605@example.com",
+      "city": "Kochi",
+      "joined_on": "2024-09-21"
+    },
+    {
+      "full_name": "Priya Kapoor",
+      "phone": "6009531926",
+      "email": "priya.kapoor51@example.com",
+      "city": "Mysuru",
+      "joined_on": "2025-12-28"
+    },
+    {
+      "full_name": "Madhav Bhat",
+      "phone": "7000989103",
+      "email": "madhav.bhat45@example.net",
+      "city": "Chandigarh",
+      "joined_on": "2023-08-31"
+    },
+    {
+      "full_name": "Zoya Naidu",
+      "phone": "9003831006",
+      "email": "zoya.naidu252@example.org",
+      "city": "Kolkata",
+      "joined_on": "2026-10-11"
+    },
+    {
+      "full_name": "Farhan Rao",
+      "phone": null,
+      "email": "farhan.rao819@example.com",
+      "city": "Coimbatore",
+      "joined_on": "2024-11-09"
+    },
+    {
+      "full_name": "Bhavna Joshi",
+      "phone": "6001918986",
+      "email": "bhavna.joshi988@example.org",
+      "city": null,
+      "joined_on": "2025-04-08"
+    },
+    {
+      "full_name": "Gauri Patel",
+      "phone": "6002277773",
+      "email": "gauri.patel962@example.com",
+      "city": "Bengaluru",
+      "joined_on": "2025-04-28"
+    },
+    {
+      "full_name": "Farhan Kulkarni",
+      "phone": "6008703686",
+      "email": "farhan.kulkarni339@example.com",
+      "city": "Delhi",
+      "joined_on": "2025-03-16"
+    },
+    {
+      "full_name": "Omkar Prasad",
+      "phone": "9005452607",
+      "email": "omkar.prasad447@example.org",
+      "city": "Chandigarh",
+      "joined_on": "2026-11-13"
+    },
+    {
+      "full_name": "Ishita Prasad",
+      "phone": "8005326769",
+      "email": "ishita.prasad669@example.net",
+      "city": "Pune",
+      "joined_on": "2024-06-12"
+    },
+    {
+      "full_name": "Zoya Saxena",
+      "phone": "7002179705",
+      "email": "zoya.saxena418@example.net",
+      "city": "Visakhapatnam",
+      "joined_on": "2023-01-25"
+    }
+  ],
+  "rejected_rows": [
+    {
+      "source_row": 9,
+      "reason": "missing_name"
+    },
+    {
+      "source_row": 26,
+      "reason": "missing_contact"
+    },
+    {
+      "source_row": 29,
+      "reason": "missing_contact"
+    },
+    {
+      "source_row": 32,
+      "reason": "missing_name"
+    },
+    {
+      "source_row": 38,
+      "reason": "missing_contact"
+    },
+    {
+      "source_row": 40,
+      "reason": "missing_name"
+    }
+  ],
+  "duplicate_rows": [
+    {
+      "source_row": 23,
+      "reason": "same_phone_and_name",
+      "duplicate_of_source_row": 15
+    },
+    {
+      "source_row": 34,
+      "reason": "same_email",
+      "duplicate_of_source_row": 18
+    },
+    {
+      "source_row": 39,
+      "reason": "same_phone_and_name",
+      "duplicate_of_source_row": 25
+    },
+    {
+      "source_row": 41,
+      "reason": "same_phone_and_name",
+      "duplicate_of_source_row": 28
+    },
+    {
+      "source_row": 45,
+      "reason": "same_email",
+      "duplicate_of_source_row": 43
+    },
+    {
+      "source_row": 46,
+      "reason": "same_email",
+      "duplicate_of_source_row": 37
+    }
+  ]
+}

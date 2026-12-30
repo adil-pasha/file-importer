@@ -1,0 +1,7 @@
+dbt_customer_importer:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', 'data/importer.duckdb') }}"
+      threads: 2

@@ -1,0 +1,23 @@
+name: 'dbt_customer_importer'
+version: '1.0.0'
+config-version: 2
+
+profile: 'dbt_customer_importer'
+
+model-paths: ["models"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  dbt_customer_importer:
+    staging:
+      +materialized: view
+    clean:
+      +materialized: table
+    rejected:
+      +materialized: table
+    final:
+      +materialized: table

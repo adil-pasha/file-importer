@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Cleaned raw strings with placeholder nulls, normalized phones/emails, and date classification."
+    columns:
+      - name: row_key
+        tests:
+          - not_null
+          - unique
+      - name: _source_file
+        tests:
+          - not_null
+      - name: _source_row
+        tests:
+          - not_null
+
+  - name: clean_customers
+    description: "All rows with ambiguous dates resolved per column (or flagged for review), validity, and duplicate classification."
+    columns:
+      - name: row_key
+        tests:
+          - not_null
+          - unique
+      - name: row_status
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['accepted', 'rejected', 'duplicate']
+      - name: date_needs_review
+        tests:
+          - not_null
+
+  - name: rejected_customers
+    description: "Rows rejected for missing name or missing both phone and email."
+    columns:
+      - name: row_key
+        tests:
+          - not_null
+          - unique
+      - name: reject_reason
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['missing_name', 'missing_contact', 'missing_name_and_contact']
+
+  - name: duplicate_customers
+    description: "Valid rows flagged as duplicates by same email, or same phone and same name."
+    columns:
+      - name: row_key
+        tests:
+          - not_null
+          - unique
+      - name: duplicate_reason
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['same_email', 'same_phone_and_name']
+      - name: duplicate_of_source_row
+        tests:
+          - not_null
+
+  - name: final_customers
+    description: "Accepted unique customer rows with dates formatted as YYYY-MM-DD (or NULL with review flags)."
+    columns:
+      - name: row_key
+        tests:
+          - not_null
+          - unique
+      - name: full_name
+        tests:
+          - not_null
+      - name: date_needs_review
+        tests:
+          - not_null
+
+  - name: import_run_summary
+    description: "Per-file audit row verifying rows_in = accepted + rejected + duplicates."
+    columns:
+      - name: _source_file
+        tests:
+          - not_null
+          - unique
+      - name: is_balanced
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [true]

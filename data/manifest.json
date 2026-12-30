@@ -1,0 +1,814 @@
+{
+  "seed": 42,
+  "total_files": 30,
+  "dev_files": 20,
+  "holdout_files": 10,
+  "files": [
+    {
+      "file": "dev/dev_01.csv",
+      "answer": "dev/answers/dev_01.json",
+      "split": "dev",
+      "format": "csv",
+      "header_language": "en",
+      "title_rows_count": 0,
+      "blank_columns": [],
+      "counts": {
+        "rows_in": 37,
+        "accepted": 28,
+        "rejected": 3,
+        "duplicates": 6
+      },
+      "mess_features": [
+        "renamed_english_headers",
+        "mixed_dates",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values"
+      ]
+    },
+    {
+      "file": "dev/dev_02.csv",
+      "answer": "dev/answers/dev_02.json",
+      "split": "dev",
+      "format": "csv",
+      "header_language": "en",
+      "title_rows_count": 1,
+      "blank_columns": [
+        1
+      ],
+      "counts": {
+        "rows_in": 50,
+        "accepted": 43,
+        "rejected": 2,
+        "duplicates": 5
+      },
+      "mess_features": [
+        "renamed_english_headers",
+        "title_rows",
+        "blank_columns",
+        "mixed_dates",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values"
+      ]
+    },
+    {
+      "file": "dev/dev_03.csv",
+      "answer": "dev/answers/dev_03.json",
+      "split": "dev",
+      "format": "csv",
+      "header_language": "en",
+      "title_rows_count": 2,
+      "blank_columns": [
+        5
+      ],
+      "counts": {
+        "rows_in": 48,
+        "accepted": 38,
+        "rejected": 5,
+        "duplicates": 5
+      },
+      "mess_features": [
+        "renamed_english_headers",
+        "title_rows",
+        "blank_columns",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values",
+        "utf8_bom"
+      ]
+    },
+    {
+      "file": "dev/dev_04.csv",
+      "answer": "dev/answers/dev_04.json",
+      "split": "dev",
+      "format": "csv",
+      "header_language": "en",
+      "title_rows_count": 3,
+      "blank_columns": [
+        2,
+        4
+      ],
+      "counts": {
+        "rows_in": 33,
+        "accepted": 26,
+        "rejected": 3,
+        "duplicates": 4
+      },
+      "mess_features": [
+        "renamed_english_headers",
+        "title_rows",
+        "blank_columns",
+        "mixed_dates",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values"
+      ]
+    },
+    {
+      "file": "dev/dev_05.csv",
+      "answer": "dev/answers/dev_05.json",
+      "split": "dev",
+      "format": "csv",
+      "header_language": "en",
+      "title_rows_count": 4,
+      "blank_columns": [],
+      "counts": {
+        "rows_in": 42,
+        "accepted": 33,
+        "rejected": 4,
+        "duplicates": 5
+      },
+      "mess_features": [
+        "renamed_english_headers",
+        "title_rows",
+        "mixed_dates",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values"
+      ]
+    },
+    {
+      "file": "dev/dev_06.csv",
+      "answer": "dev/answers/dev_06.json",
+      "split": "dev",
+      "format": "csv",
+      "header_language": "hi",
+      "title_rows_count": 0,
+      "blank_columns": [
+        5
+      ],
+      "counts": {
+        "rows_in": 46,
+        "accepted": 35,
+        "rejected": 6,
+        "duplicates": 5
+      },
+      "mess_features": [
+        "hindi_headers",
+        "blank_columns",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values",
+        "utf8_bom"
+      ]
+    },
+    {
+      "file": "dev/dev_07.csv",
+      "answer": "dev/answers/dev_07.json",
+      "split": "dev",
+      "format": "csv",
+      "header_language": "hi",
+      "title_rows_count": 1,
+      "blank_columns": [
+        5
+      ],
+      "counts": {
+        "rows_in": 54,
+        "accepted": 43,
+        "rejected": 4,
+        "duplicates": 7
+      },
+      "mess_features": [
+        "hindi_headers",
+        "title_rows",
+        "blank_columns",
+        "mixed_dates",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values"
+      ]
+    },
+    {
+      "file": "dev/dev_08.csv",
+      "answer": "dev/answers/dev_08.json",
+      "split": "dev",
+      "format": "csv",
+      "header_language": "te",
+      "title_rows_count": 2,
+      "blank_columns": [
+        1,
+        3
+      ],
+      "counts": {
+        "rows_in": 42,
+        "accepted": 31,
+        "rejected": 5,
+        "duplicates": 6
+      },
+      "mess_features": [
+        "telugu_headers",
+        "title_rows",
+        "blank_columns",
+        "mixed_dates",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values",
+        "utf8_bom"
+      ]
+    },
+    {
+      "file": "dev/dev_09.csv",
+      "answer": "dev/answers/dev_09.json",
+      "split": "dev",
+      "format": "csv",
+      "header_language": "te",
+      "title_rows_count": 3,
+      "blank_columns": [],
+      "counts": {
+        "rows_in": 44,
+        "accepted": 35,
+        "rejected": 4,
+        "duplicates": 5
+      },
+      "mess_features": [
+        "telugu_headers",
+        "title_rows",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values"
+      ]
+    },
+    {
+      "file": "dev/dev_10.csv",
+      "answer": "dev/answers/dev_10.json",
+      "split": "dev",
+      "format": "csv",
+      "header_language": "mixed",
+      "title_rows_count": 4,
+      "blank_columns": [
+        4
+      ],
+      "counts": {
+        "rows_in": 39,
+        "accepted": 31,
+        "rejected": 2,
+        "duplicates": 6
+      },
+      "mess_features": [
+        "mixed_language_headers",
+        "title_rows",
+        "blank_columns",
+        "mixed_dates",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values",
+        "utf8_bom"
+      ]
+    },
+    {
+      "file": "dev/dev_11.xlsx",
+      "answer": "dev/answers/dev_11.json",
+      "split": "dev",
+      "format": "xlsx",
+      "header_language": "en",
+      "title_rows_count": 0,
+      "blank_columns": [
+        1
+      ],
+      "counts": {
+        "rows_in": 51,
+        "accepted": 40,
+        "rejected": 6,
+        "duplicates": 5
+      },
+      "mess_features": [
+        "renamed_english_headers",
+        "blank_columns",
+        "mixed_dates",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values",
+        "excel_native_dates"
+      ]
+    },
+    {
+      "file": "dev/dev_12.xlsx",
+      "answer": "dev/answers/dev_12.json",
+      "split": "dev",
+      "format": "xlsx",
+      "header_language": "en",
+      "title_rows_count": 1,
+      "blank_columns": [
+        1,
+        2
+      ],
+      "counts": {
+        "rows_in": 44,
+        "accepted": 37,
+        "rejected": 2,
+        "duplicates": 5
+      },
+      "mess_features": [
+        "renamed_english_headers",
+        "title_rows",
+        "blank_columns",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values"
+      ]
+    },
+    {
+      "file": "dev/dev_13.xlsx",
+      "answer": "dev/answers/dev_13.json",
+      "split": "dev",
+      "format": "xlsx",
+      "header_language": "en",
+      "title_rows_count": 2,
+      "blank_columns": [],
+      "counts": {
+        "rows_in": 35,
+        "accepted": 27,
+        "rejected": 5,
+        "duplicates": 3
+      },
+      "mess_features": [
+        "renamed_english_headers",
+        "title_rows",
+        "mixed_dates",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values",
+        "extra_sheet",
+        "excel_native_dates"
+      ]
+    },
+    {
+      "file": "dev/dev_14.xlsx",
+      "answer": "dev/answers/dev_14.json",
+      "split": "dev",
+      "format": "xlsx",
+      "header_language": "en",
+      "title_rows_count": 3,
+      "blank_columns": [
+        4
+      ],
+      "counts": {
+        "rows_in": 51,
+        "accepted": 44,
+        "rejected": 2,
+        "duplicates": 5
+      },
+      "mess_features": [
+        "renamed_english_headers",
+        "title_rows",
+        "blank_columns",
+        "mixed_dates",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values"
+      ]
+    },
+    {
+      "file": "dev/dev_15.xlsx",
+      "answer": "dev/answers/dev_15.json",
+      "split": "dev",
+      "format": "xlsx",
+      "header_language": "en",
+      "title_rows_count": 4,
+      "blank_columns": [
+        1
+      ],
+      "counts": {
+        "rows_in": 34,
+        "accepted": 27,
+        "rejected": 3,
+        "duplicates": 4
+      },
+      "mess_features": [
+        "renamed_english_headers",
+        "title_rows",
+        "blank_columns",
+        "mixed_dates",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values",
+        "excel_native_dates"
+      ]
+    },
+    {
+      "file": "dev/dev_16.xlsx",
+      "answer": "dev/answers/dev_16.json",
+      "split": "dev",
+      "format": "xlsx",
+      "header_language": "hi",
+      "title_rows_count": 0,
+      "blank_columns": [
+        3,
+        4
+      ],
+      "counts": {
+        "rows_in": 44,
+        "accepted": 39,
+        "rejected": 2,
+        "duplicates": 3
+      },
+      "mess_features": [
+        "hindi_headers",
+        "blank_columns",
+        "mixed_dates",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values"
+      ]
+    },
+    {
+      "file": "dev/dev_17.xlsx",
+      "answer": "dev/answers/dev_17.json",
+      "split": "dev",
+      "format": "xlsx",
+      "header_language": "hi",
+      "title_rows_count": 1,
+      "blank_columns": [],
+      "counts": {
+        "rows_in": 37,
+        "accepted": 26,
+        "rejected": 6,
+        "duplicates": 5
+      },
+      "mess_features": [
+        "hindi_headers",
+        "title_rows",
+        "mixed_dates",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values",
+        "extra_sheet",
+        "excel_native_dates"
+      ]
+    },
+    {
+      "file": "dev/dev_18.xlsx",
+      "answer": "dev/answers/dev_18.json",
+      "split": "dev",
+      "format": "xlsx",
+      "header_language": "te",
+      "title_rows_count": 2,
+      "blank_columns": [
+        3
+      ],
+      "counts": {
+        "rows_in": 35,
+        "accepted": 26,
+        "rejected": 4,
+        "duplicates": 5
+      },
+      "mess_features": [
+        "telugu_headers",
+        "title_rows",
+        "blank_columns",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values"
+      ]
+    },
+    {
+      "file": "dev/dev_19.xlsx",
+      "answer": "dev/answers/dev_19.json",
+      "split": "dev",
+      "format": "xlsx",
+      "header_language": "te",
+      "title_rows_count": 3,
+      "blank_columns": [
+        3
+      ],
+      "counts": {
+        "rows_in": 47,
+        "accepted": 37,
+        "rejected": 5,
+        "duplicates": 5
+      },
+      "mess_features": [
+        "telugu_headers",
+        "title_rows",
+        "blank_columns",
+        "mixed_dates",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values",
+        "excel_native_dates"
+      ]
+    },
+    {
+      "file": "dev/dev_20.xlsx",
+      "answer": "dev/answers/dev_20.json",
+      "split": "dev",
+      "format": "xlsx",
+      "header_language": "mixed",
+      "title_rows_count": 4,
+      "blank_columns": [
+        2,
+        5
+      ],
+      "counts": {
+        "rows_in": 46,
+        "accepted": 35,
+        "rejected": 6,
+        "duplicates": 5
+      },
+      "mess_features": [
+        "mixed_language_headers",
+        "title_rows",
+        "blank_columns",
+        "mixed_dates",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values",
+        "extra_sheet"
+      ]
+    },
+    {
+      "file": "holdout/holdout_01.csv",
+      "answer": "holdout/answers/holdout_01.json",
+      "split": "holdout",
+      "format": "csv",
+      "header_language": "en",
+      "title_rows_count": 1,
+      "blank_columns": [
+        3
+      ],
+      "counts": {
+        "rows_in": 38,
+        "accepted": 28,
+        "rejected": 4,
+        "duplicates": 6
+      },
+      "mess_features": [
+        "renamed_english_headers",
+        "title_rows",
+        "blank_columns",
+        "mixed_dates",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values"
+      ]
+    },
+    {
+      "file": "holdout/holdout_02.csv",
+      "answer": "holdout/answers/holdout_02.json",
+      "split": "holdout",
+      "format": "csv",
+      "header_language": "en",
+      "title_rows_count": 2,
+      "blank_columns": [
+        2,
+        5
+      ],
+      "counts": {
+        "rows_in": 39,
+        "accepted": 29,
+        "rejected": 6,
+        "duplicates": 4
+      },
+      "mess_features": [
+        "renamed_english_headers",
+        "title_rows",
+        "blank_columns",
+        "mixed_dates",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values"
+      ]
+    },
+    {
+      "file": "holdout/holdout_03.csv",
+      "answer": "holdout/answers/holdout_03.json",
+      "split": "holdout",
+      "format": "csv",
+      "header_language": "hi",
+      "title_rows_count": 3,
+      "blank_columns": [
+        2
+      ],
+      "counts": {
+        "rows_in": 52,
+        "accepted": 42,
+        "rejected": 5,
+        "duplicates": 5
+      },
+      "mess_features": [
+        "hindi_headers",
+        "title_rows",
+        "blank_columns",
+        "mixed_dates",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values",
+        "utf8_bom"
+      ]
+    },
+    {
+      "file": "holdout/holdout_04.csv",
+      "answer": "holdout/answers/holdout_04.json",
+      "split": "holdout",
+      "format": "csv",
+      "header_language": "te",
+      "title_rows_count": 4,
+      "blank_columns": [],
+      "counts": {
+        "rows_in": 51,
+        "accepted": 43,
+        "rejected": 5,
+        "duplicates": 3
+      },
+      "mess_features": [
+        "telugu_headers",
+        "title_rows",
+        "mixed_dates",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values"
+      ]
+    },
+    {
+      "file": "holdout/holdout_05.csv",
+      "answer": "holdout/answers/holdout_05.json",
+      "split": "holdout",
+      "format": "csv",
+      "header_language": "mixed",
+      "title_rows_count": 0,
+      "blank_columns": [
+        3,
+        4
+      ],
+      "counts": {
+        "rows_in": 36,
+        "accepted": 27,
+        "rejected": 5,
+        "duplicates": 4
+      },
+      "mess_features": [
+        "mixed_language_headers",
+        "blank_columns",
+        "mixed_dates",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values",
+        "utf8_bom"
+      ]
+    },
+    {
+      "file": "holdout/holdout_06.xlsx",
+      "answer": "holdout/answers/holdout_06.json",
+      "split": "holdout",
+      "format": "xlsx",
+      "header_language": "en",
+      "title_rows_count": 1,
+      "blank_columns": [
+        3
+      ],
+      "counts": {
+        "rows_in": 46,
+        "accepted": 39,
+        "rejected": 3,
+        "duplicates": 4
+      },
+      "mess_features": [
+        "renamed_english_headers",
+        "title_rows",
+        "blank_columns",
+        "mixed_dates",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values",
+        "excel_native_dates"
+      ]
+    },
+    {
+      "file": "holdout/holdout_07.xlsx",
+      "answer": "holdout/answers/holdout_07.json",
+      "split": "holdout",
+      "format": "xlsx",
+      "header_language": "en",
+      "title_rows_count": 2,
+      "blank_columns": [
+        3,
+        4
+      ],
+      "counts": {
+        "rows_in": 36,
+        "accepted": 27,
+        "rejected": 4,
+        "duplicates": 5
+      },
+      "mess_features": [
+        "renamed_english_headers",
+        "title_rows",
+        "blank_columns",
+        "mixed_dates",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values",
+        "extra_sheet"
+      ]
+    },
+    {
+      "file": "holdout/holdout_08.xlsx",
+      "answer": "holdout/answers/holdout_08.json",
+      "split": "holdout",
+      "format": "xlsx",
+      "header_language": "hi",
+      "title_rows_count": 3,
+      "blank_columns": [
+        1
+      ],
+      "counts": {
+        "rows_in": 42,
+        "accepted": 30,
+        "rejected": 6,
+        "duplicates": 6
+      },
+      "mess_features": [
+        "hindi_headers",
+        "title_rows",
+        "blank_columns",
+        "mixed_dates",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values",
+        "excel_native_dates"
+      ]
+    },
+    {
+      "file": "holdout/holdout_09.xlsx",
+      "answer": "holdout/answers/holdout_09.json",
+      "split": "holdout",
+      "format": "xlsx",
+      "header_language": "te",
+      "title_rows_count": 4,
+      "blank_columns": [],
+      "counts": {
+        "rows_in": 52,
+        "accepted": 42,
+        "rejected": 5,
+        "duplicates": 5
+      },
+      "mess_features": [
+        "telugu_headers",
+        "title_rows",
+        "mixed_dates",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values"
+      ]
+    },
+    {
+      "file": "holdout/holdout_10.xlsx",
+      "answer": "holdout/answers/holdout_10.json",
+      "split": "holdout",
+      "format": "xlsx",
+      "header_language": "mixed",
+      "title_rows_count": 0,
+      "blank_columns": [
+        1,
+        4
+      ],
+      "counts": {
+        "rows_in": 55,
+        "accepted": 44,
+        "rejected": 7,
+        "duplicates": 4
+      },
+      "mess_features": [
+        "mixed_language_headers",
+        "blank_columns",
+        "mixed_dates",
+        "mixed_phone_formats",
+        "duplicates",
+        "shared_phone_non_duplicates",
+        "missing_values",
+        "extra_sheet",
+        "excel_native_dates"
+      ]
+    }
+  ]
+}

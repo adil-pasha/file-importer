@@ -1,0 +1,285 @@
+{
+  "file": "holdout_01.csv",
+  "split": "holdout",
+  "format": "csv",
+  "encoding": "utf-8",
+  "sheet_name": null,
+  "decoy_sheet": null,
+  "header_row_index": 2,
+  "title_rows_count": 1,
+  "header_language": "en",
+  "column_mapping": {
+    "Member Name": "full_name",
+    "Electronic Mail": "email",
+    "Primary Phone": "phone",
+    "Start Date": "joined_on",
+    "Place": "city"
+  },
+  "blank_columns": [
+    3
+  ],
+  "mess_features": [
+    "renamed_english_headers",
+    "title_rows",
+    "blank_columns",
+    "mixed_dates",
+    "mixed_phone_formats",
+    "duplicates",
+    "shared_phone_non_duplicates",
+    "missing_values"
+  ],
+  "counts": {
+    "rows_in": 38,
+    "accepted": 28,
+    "rejected": 4,
+    "duplicates": 6
+  },
+  "accepted_rows": [
+    {
+      "full_name": "Siddharth Murthy",
+      "phone": "8001702851",
+      "email": "siddharth.murthy43@example.net",
+      "city": "Bhopal",
+      "joined_on": "2026-01-13"
+    },
+    {
+      "full_name": "Vikram Das",
+      "phone": "7007082004",
+      "email": "vikram.das48@example.net",
+      "city": "Vijayawada",
+      "joined_on": "2025-08-29"
+    },
+    {
+      "full_name": "Suresh Nair",
+      "phone": "9003068317",
+      "email": "suresh.nair283@example.org",
+      "city": "Bengaluru",
+      "joined_on": "2025-09-28"
+    },
+    {
+      "full_name": "Varun Gowda",
+      "phone": "6004482217",
+      "email": "varun.gowda535@example.org",
+      "city": "Surat",
+      "joined_on": "2024-04-22"
+    },
+    {
+      "full_name": "Ananya Kapoor",
+      "phone": "6002588576",
+      "email": null,
+      "city": "Mysuru",
+      "joined_on": "2025-10-13"
+    },
+    {
+      "full_name": "Suresh Murthy",
+      "phone": "6009429688",
+      "email": "suresh.murthy475@example.com",
+      "city": "Visakhapatnam",
+      "joined_on": null
+    },
+    {
+      "full_name": "Suresh Verma",
+      "phone": "7009769873",
+      "email": "suresh.verma67@example.net",
+      "city": "Kolkata",
+      "joined_on": "2026-04-23"
+    },
+    {
+      "full_name": "Omkar Bose",
+      "phone": "9002369149",
+      "email": "omkar.bose94@example.org",
+      "city": "Bengaluru",
+      "joined_on": "2023-11-20"
+    },
+    {
+      "full_name": "Tejas Pillai",
+      "phone": "7009668349",
+      "email": "tejas.pillai27@example.org",
+      "city": "Jaipur",
+      "joined_on": "2025-07-16"
+    },
+    {
+      "full_name": "Farhan Sharma",
+      "phone": "8007087821",
+      "email": null,
+      "city": "Delhi",
+      "joined_on": "2023-11-21"
+    },
+    {
+      "full_name": "Ananya Rao",
+      "phone": "9008053396",
+      "email": "ananya.rao843@example.com",
+      "city": "Nagpur",
+      "joined_on": "2025-06-14"
+    },
+    {
+      "full_name": "Ramesh Gowda",
+      "phone": "6000409531",
+      "email": "ramesh.gowda927@example.org",
+      "city": "Bengaluru",
+      "joined_on": "2025-05-17"
+    },
+    {
+      "full_name": "Sneha Shetty",
+      "phone": null,
+      "email": "sneha.shetty787@example.net",
+      "city": "Bhopal",
+      "joined_on": "2023-05-20"
+    },
+    {
+      "full_name": "Uma Kapoor",
+      "phone": null,
+      "email": "uma.kapoor262@example.com",
+      "city": null,
+      "joined_on": "2026-05-31"
+    },
+    {
+      "full_name": "Rhea Bhat",
+      "phone": "8001591832",
+      "email": "rhea.bhat875@example.net",
+      "city": "Coimbatore",
+      "joined_on": "2023-04-28"
+    },
+    {
+      "full_name": "Karthik Joshi",
+      "phone": "6005179624",
+      "email": "karthik.joshi47@example.net",
+      "city": "Mysuru",
+      "joined_on": "2025-05-13"
+    },
+    {
+      "full_name": "Ramesh Shetty",
+      "phone": "9004181359",
+      "email": "ramesh.shetty526@example.net",
+      "city": "Mysuru",
+      "joined_on": "2025-10-30"
+    },
+    {
+      "full_name": "Sneha Menon",
+      "phone": "9007794332",
+      "email": "sneha.menon448@example.org",
+      "city": "Pune",
+      "joined_on": "2025-11-21"
+    },
+    {
+      "full_name": "Esha Kulkarni",
+      "phone": "6000783274",
+      "email": "esha.kulkarni916@example.net",
+      "city": null,
+      "joined_on": "2026-02-17"
+    },
+    {
+      "full_name": "Harish Bhat",
+      "phone": "9008081571",
+      "email": "harish.bhat607@example.com",
+      "city": "Mumbai",
+      "joined_on": "2026-12-13"
+    },
+    {
+      "full_name": "Meera Desai",
+      "phone": "6006145901",
+      "email": "meera.desai52@example.com",
+      "city": "Nagpur",
+      "joined_on": "2026-04-20"
+    },
+    {
+      "full_name": "Bhavna Das",
+      "phone": "9003806713",
+      "email": "bhavna.das474@example.com",
+      "city": "Ahmedabad",
+      "joined_on": "2023-06-13"
+    },
+    {
+      "full_name": "Bhavna Tiwari",
+      "phone": "7005847436",
+      "email": "bhavna.tiwari117@example.com",
+      "city": null,
+      "joined_on": "2023-02-20"
+    },
+    {
+      "full_name": "Yash Das",
+      "phone": "8001170889",
+      "email": "yash.das951@example.org",
+      "city": "Surat",
+      "joined_on": "2023-05-25"
+    },
+    {
+      "full_name": "Suresh Menon",
+      "phone": "8001702851",
+      "email": "suresh.menon146@example.org",
+      "city": "Pune",
+      "joined_on": "2024-12-29"
+    },
+    {
+      "full_name": "Ramesh Kapoor",
+      "phone": null,
+      "email": "ramesh.kapoor843@example.net",
+      "city": "Jaipur",
+      "joined_on": "2026-09-14"
+    },
+    {
+      "full_name": "Sameer Shetty",
+      "phone": "9006698416",
+      "email": "sameer.shetty979@example.org",
+      "city": "Hyderabad",
+      "joined_on": "2024-03-18"
+    },
+    {
+      "full_name": "Sakshi Tiwari",
+      "phone": "8003471247",
+      "email": "sakshi.tiwari3@example.org",
+      "city": "Hyderabad",
+      "joined_on": "2023-08-31"
+    }
+  ],
+  "rejected_rows": [
+    {
+      "source_row": 4,
+      "reason": "missing_name_and_contact"
+    },
+    {
+      "source_row": 13,
+      "reason": "missing_contact"
+    },
+    {
+      "source_row": 25,
+      "reason": "missing_name"
+    },
+    {
+      "source_row": 37,
+      "reason": "missing_name"
+    }
+  ],
+  "duplicate_rows": [
+    {
+      "source_row": 22,
+      "reason": "same_phone_and_name",
+      "duplicate_of_source_row": 21
+    },
+    {
+      "source_row": 27,
+      "reason": "same_phone_and_name",
+      "duplicate_of_source_row": 12
+    },
+    {
+      "source_row": 30,
+      "reason": "same_email",
+      "duplicate_of_source_row": 15
+    },
+    {
+      "source_row": 33,
+      "reason": "same_email",
+      "duplicate_of_source_row": 31
+    },
+    {
+      "source_row": 39,
+      "reason": "same_email",
+      "duplicate_of_source_row": 36
+    },
+    {
+      "source_row": 40,
+      "reason": "same_email",
+      "duplicate_of_source_row": 35
+    }
+  ]
+}

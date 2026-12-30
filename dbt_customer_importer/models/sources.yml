@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: raw_import
+    schema: main
+    tables:
+      - name: mapped_customers
+        description: "Raw mapped customer rows loaded as VARCHAR by scripts/load_file_to_duckdb.py"
+        columns:
+          - name: _source_file
+            description: "Original filename that produced this row"
+          - name: _source_row
+            description: "1-based row number inside the source file"
+          - name: full_name
+          - name: phone
+          - name: email
+          - name: city
+          - name: joined_on
