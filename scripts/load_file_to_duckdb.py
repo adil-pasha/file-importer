@@ -50,10 +50,21 @@ def cell_to_text(value: Any) -> str | None:
     return str(value)
 
 
+def read_csv_as_text_with_encoding(path: Path) -> tuple[list[list[str | None]], str]:
+    """Read CSV rows strictly as strings: try utf-8-sig first, then fall back to cp1252."""
+    for encoding in ("utf-8-sig", "cp1252"):
+        try:
+            with path.open("r", encoding=encoding, newline="") as f:
+                return [list(row) for row in csv.reader(f)], encoding
+        except UnicodeDecodeError:
+            continue
+    raise ValueError(f"Could not decode CSV '{path.name}' as UTF-8 or cp1252.")
+
+
 def read_csv_as_text(path: Path) -> list[list[str | None]]:
-    """Read CSV rows strictly as strings using utf-8-sig (handles plain UTF-8 and BOM)."""
-    with path.open("r", encoding="utf-8-sig", newline="") as f:
-        return [list(row) for row in csv.reader(f)]
+    """Read CSV rows strictly as strings (UTF-8 / BOM, falling back to cp1252)."""
+    rows, _ = read_csv_as_text_with_encoding(path)
+    return rows
 
 
 def count_non_empty_rows(rows: list[list[str | None]]) -> int:

@@ -87,6 +87,24 @@ class TestLoaderAndHeaders(unittest.TestCase):
             finally:
                 con.close()
 
+    def test_csv_utf8_then_cp1252_fallback(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            utf8_csv = Path(tmp) / "utf8_sample.csv"
+            utf8_csv.write_text("नाम,शहर\nअमन,दिल्ली\n", encoding="utf-8")
+            rows_u, enc_u = loader.read_csv_as_text_with_encoding(utf8_csv)
+            self.assertEqual(enc_u, "utf-8-sig")
+            self.assertEqual(rows_u[1], ["अमन", "दिल्ली"])
+
+            cp1252_csv = Path(tmp) / "cp1252_sample.csv"
+            # Bytes invalid in UTF-8: café, José, £50, em-dash, curly quotes
+            cp1252_text = "Name,City,Note\nJosé,Café Town,“VIP” – £50\n"
+            cp1252_csv.write_bytes(cp1252_text.encode("cp1252"))
+            rows_c, enc_c = loader.read_csv_as_text_with_encoding(cp1252_csv)
+            self.assertEqual(enc_c, "cp1252")
+            self.assertEqual(rows_c[1], ["José", "Café Town", "“VIP” – £50"])
+            # Also verify wrapper returns the same rows
+            self.assertEqual(loader.read_csv_as_text(cp1252_csv), rows_c)
+
 
 class TestMaskingAndValidation(unittest.TestCase):
     def test_mask_sample_value(self) -> None:
