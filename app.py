@@ -31,6 +31,7 @@ ROOT_DIR = Path(__file__).resolve().parent
 SCRIPTS_DIR = ROOT_DIR / "scripts"
 DBT_DIR = ROOT_DIR / "dbt_customer_importer"
 MAPPINGS_DB_PATH = ROOT_DIR / "data" / "mappings.duckdb"
+SAMPLE_FILE_PATH = ROOT_DIR / "data" / "dev" / "dev_04.csv"
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 
 if str(SCRIPTS_DIR) not in sys.path:
@@ -290,20 +291,49 @@ def main() -> None:
                         f"{mapped_cnt} cols · used **{item['use_count']}×**"
                     )
 
+    if "client_name_input" not in st.session_state:
+        st.session_state["client_name_input"] = ms.DEMO_CLIENT_NAME
+
     client_name = st.text_input(
         "Client name (used to save & reuse approved mappings)",
-        value=ms.DEMO_CLIENT_NAME,
+        key="client_name_input",
         help="Approved mappings are saved under (client name, header fingerprint) in data/mappings.duckdb.",
     )
     client_norm = ms.normalize_client_name(client_name)
 
-    uploaded = st.file_uploader("1. Upload a customer file (.csv or .xlsx)", type=["csv", "xlsx"])
-    if uploaded is None:
-        st.info("Upload a fake customer CSV or Excel file (for example from `data/dev/`) to get started.")
-        return
+    def _load_sample_file() -> None:
+        st.session_state["sample_file_bytes"] = SAMPLE_FILE_PATH.read_bytes()
+        st.session_state["sample_file_name"] = SAMPLE_FILE_PATH.name
+        st.session_state["client_name_input"] = ms.DEMO_CLIENT_NAME
 
-    file_bytes = uploaded.getvalue()
-    file_name = uploaded.name
+    def _clear_sample_file() -> None:
+        st.session_state.pop("sample_file_bytes", None)
+        st.session_state.pop("sample_file_name", None)
+
+    uploaded = st.file_uploader("1. Upload a customer file (.csv or .xlsx)", type=["csv", "xlsx"])
+    s_col1, s_col2, _ = st.columns([1.8, 1.8, 4.4])
+    sample_available = SAMPLE_FILE_PATH.exists()
+    s_col1.button(
+        "Try a sample file",
+        disabled=not sample_available,
+        on_click=_load_sample_file,
+    )
+
+    sample_active = uploaded is None and "sample_file_bytes" in st.session_state
+    if sample_active:
+        s_col2.button("Clear sample file", on_click=_clear_sample_file)
+
+    if uploaded is not None:
+        # Real upload overrides sample file
+        file_bytes = uploaded.getvalue()
+        file_name = uploaded.name
+    elif sample_active:
+        file_bytes = st.session_state["sample_file_bytes"]
+        file_name = st.session_state["sample_file_name"]
+        st.info(f"Using sample file: **`{file_name}`** (fake demo data with title rows, blank columns, city aliases, and invalid contacts).")
+    else:
+        st.info("Upload a fake customer CSV or Excel file — or click **Try a sample file** to test right away.")
+        return
     file_hash = hashlib.sha256(file_bytes).hexdigest()[:12]
     stem = Path(file_name).stem
 

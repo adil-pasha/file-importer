@@ -416,6 +416,21 @@ class TestStreamlitAppSmoke(unittest.TestCase):
         self.assertIn("streamlit community cloud", captions_text)
         self.assertIn("masked", captions_text)
 
+    def test_try_sample_file_button(self) -> None:
+        from streamlit.testing.v1 import AppTest
+
+        with mock.patch.object(app.cm, "map_with_gemini", side_effect=AssertionError("Gemini must not be called for Demo Client sample")):
+            at = AppTest.from_file(str(ROOT_DIR / "app.py")).run(timeout=20)
+            self.assertFalse(at.exception)
+            sample_btn = next(b for b in at.button if b.label == "Try a sample file")
+            at = sample_btn.click().run(timeout=20)
+            self.assertFalse(at.exception, f"AppTest exception after clicking sample: {at.exception}")
+            self.assertTrue(any("dev_04.csv" in i.value for i in at.info))
+            self.assertTrue(any("Gemini was NOT called" in s.value for s in at.success))
+            # 5 non-blank columns should each have a selectbox
+            mapped_boxes = [sb for sb in at.selectbox if sb.label.startswith("Map ")]
+            self.assertEqual(len(mapped_boxes), 5)
+
 
 if __name__ == "__main__":
     unittest.main()
