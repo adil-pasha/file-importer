@@ -246,6 +246,42 @@ class TestStreamlitAppSmoke(unittest.TestCase):
             self.assertFalse(at.exception, f"AppTest exception: {at.exception}")
             self.assertTrue(any("Messy Customer File Importer" in t.value for t in at.title))
 
+    def test_concurrent_runs_use_isolated_temp_workspaces(self) -> None:
+        from concurrent.futures import ThreadPoolExecutor
+
+        ans02 = json.loads((DEV_DIR / "answers" / "dev_02.json").read_text(encoding="utf-8"))
+        ans04 = json.loads((DEV_DIR / "answers" / "dev_04.json").read_text(encoding="utf-8"))
+        bytes02 = (DEV_DIR / "dev_02.csv").read_bytes()
+        bytes04 = (DEV_DIR / "dev_04.csv").read_bytes()
+
+        shared_db = ROOT_DIR / "data" / "importer.duckdb"
+        shared_target = DBT_DIR / "target"
+        shared_logs = DBT_DIR / "logs"
+        db_mtime_before = shared_db.stat().st_mtime_ns if shared_db.exists() else None
+        target_mtime_before = shared_target.stat().st_mtime_ns if shared_target.exists() else None
+        logs_mtime_before = shared_logs.stat().st_mtime_ns if shared_logs.exists() else None
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            f1 = pool.submit(
+                app.run_cleaning_pipeline,
+                bytes02, "dev_02.csv", None, ans02["header_row_index"], ans02["column_mapping"],
+            )
+            f2 = pool.submit(
+                app.run_cleaning_pipeline,
+                bytes04, "dev_04.csv", None, ans04["header_row_index"], ans04["column_mapping"],
+            )
+            res02 = f1.result()
+            res04 = f2.result()
+
+        self.assertEqual(set(res02["clean_df"]["_source_file"].unique()), {"dev_02.csv"})
+        self.assertEqual(set(res04["clean_df"]["_source_file"].unique()), {"dev_04.csv"})
+        self.assertEqual(int(res02["summary_df"].iloc[0]["rows_in"]), ans02["counts"]["rows_in"])
+        self.assertEqual(int(res04["summary_df"].iloc[0]["rows_in"]), ans04["counts"]["rows_in"])
+        # Shared paths must not be touched by app runs
+        self.assertEqual(shared_db.stat().st_mtime_ns if shared_db.exists() else None, db_mtime_before)
+        self.assertEqual(shared_target.stat().st_mtime_ns if shared_target.exists() else None, target_mtime_before)
+        self.assertEqual(shared_logs.stat().st_mtime_ns if shared_logs.exists() else None, logs_mtime_before)
+
 
 if __name__ == "__main__":
     unittest.main()

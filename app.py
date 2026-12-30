@@ -30,7 +30,6 @@ from openpyxl import load_workbook
 ROOT_DIR = Path(__file__).resolve().parent
 SCRIPTS_DIR = ROOT_DIR / "scripts"
 DBT_DIR = ROOT_DIR / "dbt_customer_importer"
-DEFAULT_DB_PATH = ROOT_DIR / "data" / "importer.duckdb"
 MAPPINGS_DB_PATH = ROOT_DIR / "data" / "mappings.duckdb"
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 
@@ -191,48 +190,53 @@ def run_cleaning_pipeline(
     selected_sheet: str | None,
     header_row_1based: int,
     user_mapping: dict[str, str],
-    db_path: Path,
 ) -> dict[str, Any]:
-    """Load file into DuckDB as text, run dbt build, and return DataFrames + summary."""
+    """Load file into an isolated per-run DuckDB + dbt workspace and return DataFrames."""
     active_mapping = {h: t for h, t in user_mapping.items() if t != "ignore"}
     if not active_mapping:
         raise ValueError("At least one column must be mapped before running cleaning.")
 
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp_input = Path(tmp) / file_name
+    with tempfile.TemporaryDirectory(prefix="importer_run_") as tmp:
+        tmp_dir = Path(tmp)
+        tmp_input = tmp_dir / file_name
         tmp_input.write_bytes(file_bytes)
-        tmp_map = Path(tmp) / "approved_mapping.json"
+        tmp_map = tmp_dir / "approved_mapping.json"
         tmp_map.write_text(json.dumps(active_mapping, ensure_ascii=False, indent=2), encoding="utf-8")
+
+        run_db = tmp_dir / "run.duckdb"
+        dbt_target_dir = tmp_dir / "dbt_target"
+        dbt_log_dir = tmp_dir / "dbt_logs"
 
         loader_summary = loader.load_into_duckdb(
             tmp_input,
             tmp_map,
-            db_path,
+            run_db,
             sheet_name=selected_sheet,
             header_row_index_override=header_row_1based,
         )
 
-    env = os.environ.copy()
-    env["DBT_DUCKDB_PATH"] = str(db_path)
-    cmd = [
-        sys.executable, "-m", "dbt.cli.main", "build",
-        "--project-dir", str(DBT_DIR),
-        "--profiles-dir", str(DBT_DIR),
-        "--log-path", str(DBT_DIR / "logs"),
-    ]
-    proc = subprocess.run(cmd, env=env, capture_output=True, text=True, cwd=str(ROOT_DIR))
-    if proc.returncode != 0:
-        detail = (proc.stdout or "") + "\n" + (proc.stderr or "")
-        raise RuntimeError(f"dbt build failed (exit code {proc.returncode}):\n{detail[-2500:]}")
+        env = os.environ.copy()
+        env["DBT_DUCKDB_PATH"] = str(run_db)
+        cmd = [
+            sys.executable, "-m", "dbt.cli.main", "build",
+            "--project-dir", str(DBT_DIR),
+            "--profiles-dir", str(DBT_DIR),
+            "--target-path", str(dbt_target_dir),
+            "--log-path", str(dbt_log_dir),
+        ]
+        proc = subprocess.run(cmd, env=env, capture_output=True, text=True, cwd=str(ROOT_DIR))
+        if proc.returncode != 0:
+            detail = (proc.stdout or "") + "\n" + (proc.stderr or "")
+            raise RuntimeError(f"dbt build failed (exit code {proc.returncode}):\n{detail[-2500:]}")
 
-    con = duckdb.connect(str(db_path), read_only=True)
-    try:
-        summary_df = con.execute("SELECT * FROM import_run_summary").fetchdf()
-        clean_df = con.execute("SELECT * FROM final_customers ORDER BY _source_row").fetchdf()
-        rejected_df = con.execute("SELECT * FROM rejected_customers ORDER BY _source_row").fetchdf()
-        duplicate_df = con.execute("SELECT * FROM duplicate_customers ORDER BY _source_row").fetchdf()
-    finally:
-        con.close()
+        con = duckdb.connect(str(run_db), read_only=True)
+        try:
+            summary_df = con.execute("SELECT * FROM import_run_summary").fetchdf()
+            clean_df = con.execute("SELECT * FROM final_customers ORDER BY _source_row").fetchdf()
+            rejected_df = con.execute("SELECT * FROM rejected_customers ORDER BY _source_row").fetchdf()
+            duplicate_df = con.execute("SELECT * FROM duplicate_customers ORDER BY _source_row").fetchdf()
+        finally:
+            con.close()
 
     return {
         "loader_summary": loader_summary,
@@ -269,7 +273,7 @@ def main() -> None:
             "(e.g. `Xxxxx Xxxxxx`, `x***@x***.xxx`) are sent to Gemini. "
             "Raw customer values stay on your computer."
         )
-        st.caption(f"**DuckDB file:** `{DEFAULT_DB_PATH.relative_to(ROOT_DIR)}`")
+        st.caption("**Isolation:** Each run uses its own temporary DuckDB file, dbt target, and dbt logs.")
         st.caption(f"**Mappings DB:** `{MAPPINGS_DB_PATH.relative_to(ROOT_DIR)}`")
 
         saved_list = ms.list_saved_mappings(MAPPINGS_DB_PATH)
@@ -457,7 +461,6 @@ def main() -> None:
                     selected_sheet,
                     header_row_1based,
                     user_mapping,
-                    DEFAULT_DB_PATH,
                 )
                 saved_info = ms.save_mapping(client_name, active_headers, user_mapping, MAPPINGS_DB_PATH)
                 results["saved_info"] = saved_info
