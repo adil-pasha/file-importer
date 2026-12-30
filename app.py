@@ -269,9 +269,11 @@ def main() -> None:
         skip_gemini = st.checkbox("Skip Gemini (map manually)", value=False)
         st.divider()
         st.caption(
-            "**Privacy:** Only column headers and masked sample shapes "
-            "(e.g. `Xxxxx Xxxxxx`, `x***@x***.xxx`) are sent to Gemini. "
-            "Raw customer values stay on your computer."
+            "**Privacy:** Uploaded files are processed temporarily in an isolated "
+            "workspace on the server hosting this app (your computer when run locally, "
+            "or Streamlit Community Cloud when hosted) and discarded after each run. "
+            "Only column headers and masked sample shapes (e.g. `Xxxxx Xxxxxx`, "
+            "`x***@x***.xxx`) are sent to Gemini. Use fake or sample data only on the public demo."
         )
         st.caption("**Isolation:** Each run uses its own temporary DuckDB file, dbt target, and dbt logs.")
         st.caption(f"**Mappings DB:** `{MAPPINGS_DB_PATH.relative_to(ROOT_DIR)}`")

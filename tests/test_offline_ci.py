@@ -402,6 +402,20 @@ class TestStreamlitAppSmoke(unittest.TestCase):
         self.assertEqual(shared_target.stat().st_mtime_ns if shared_target.exists() else None, target_mtime_before)
         self.assertEqual(shared_logs.stat().st_mtime_ns if shared_logs.exists() else None, logs_mtime_before)
 
+    def test_hosted_app_privacy_text(self) -> None:
+        from streamlit.testing.v1 import AppTest
+
+        app_source = (ROOT_DIR / "app.py").read_text(encoding="utf-8")
+        self.assertNotIn("stay on your computer", app_source.lower())
+
+        at = AppTest.from_file(str(ROOT_DIR / "app.py")).run(timeout=20)
+        self.assertFalse(at.exception)
+        captions_text = " ".join(c.value for c in at.caption).lower()
+        self.assertNotIn("stay on your computer", captions_text)
+        self.assertIn("isolated", captions_text)
+        self.assertIn("streamlit community cloud", captions_text)
+        self.assertIn("masked", captions_text)
+
 
 if __name__ == "__main__":
     unittest.main()
