@@ -30,9 +30,9 @@
     "excel_native_dates"
   ],
   "counts": {
-    "rows_in": 47,
-    "accepted": 37,
-    "rejected": 5,
+    "rows_in": 49,
+    "accepted": 38,
+    "rejected": 6,
     "duplicates": 5
   },
   "accepted_rows": [
@@ -294,6 +294,13 @@
       "email": "madhav.banerjee384@example.com",
       "city": "Delhi",
       "joined_on": "2025-12-27"
+    },
+    {
+      "full_name": "Ishita Das",
+      "phone": "8007495837",
+      "email": null,
+      "city": "Coimbatore",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -316,6 +323,10 @@
     {
       "source_row": 50,
       "reason": "missing_name"
+    },
+    {
+      "source_row": 52,
+      "reason": "missing_contact"
     }
   ],
   "duplicate_rows": [

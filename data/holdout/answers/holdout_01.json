@@ -29,9 +29,9 @@
     "missing_values"
   ],
   "counts": {
-    "rows_in": 38,
-    "accepted": 28,
-    "rejected": 4,
+    "rows_in": 40,
+    "accepted": 29,
+    "rejected": 5,
     "duplicates": 6
   },
   "accepted_rows": [
@@ -230,6 +230,13 @@
       "email": "sakshi.tiwari3@example.org",
       "city": "Hyderabad",
       "joined_on": "2023-08-31"
+    },
+    {
+      "full_name": "Neha Murthy",
+      "phone": "9000309577",
+      "email": null,
+      "city": "Mumbai",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -248,6 +255,10 @@
     {
       "source_row": 37,
       "reason": "missing_name"
+    },
+    {
+      "source_row": 41,
+      "reason": "missing_contact"
     }
   ],
   "duplicate_rows": [

@@ -28,9 +28,9 @@
     "excel_native_dates"
   ],
   "counts": {
-    "rows_in": 37,
-    "accepted": 26,
-    "rejected": 6,
+    "rows_in": 39,
+    "accepted": 27,
+    "rejected": 7,
     "duplicates": 5
   },
   "accepted_rows": [
@@ -215,6 +215,13 @@
       "email": "madhav.gupta212@example.org",
       "city": "Coimbatore",
       "joined_on": "2025-07-26"
+    },
+    {
+      "full_name": "Rhea Singh",
+      "phone": "6002569382",
+      "email": null,
+      "city": "Delhi",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -241,6 +248,10 @@
     {
       "source_row": 36,
       "reason": "missing_name"
+    },
+    {
+      "source_row": 40,
+      "reason": "missing_contact"
     }
   ],
   "duplicate_rows": [

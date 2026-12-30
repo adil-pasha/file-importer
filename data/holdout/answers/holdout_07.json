@@ -31,9 +31,9 @@
     "extra_sheet"
   ],
   "counts": {
-    "rows_in": 36,
-    "accepted": 27,
-    "rejected": 4,
+    "rows_in": 38,
+    "accepted": 28,
+    "rejected": 5,
     "duplicates": 5
   },
   "accepted_rows": [
@@ -225,6 +225,13 @@
       "email": "farhan.desai151@example.org",
       "city": "Mysuru",
       "joined_on": "2023-05-18"
+    },
+    {
+      "full_name": "Esha Gupta",
+      "phone": "9003269107",
+      "email": null,
+      "city": "Indore",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -243,6 +250,10 @@
     {
       "source_row": 37,
       "reason": "missing_name"
+    },
+    {
+      "source_row": 40,
+      "reason": "missing_contact"
     }
   ],
   "duplicate_rows": [

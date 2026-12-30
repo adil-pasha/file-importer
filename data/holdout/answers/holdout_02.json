@@ -30,9 +30,9 @@
     "missing_values"
   ],
   "counts": {
-    "rows_in": 39,
-    "accepted": 29,
-    "rejected": 6,
+    "rows_in": 41,
+    "accepted": 30,
+    "rejected": 7,
     "duplicates": 4
   },
   "accepted_rows": [
@@ -238,6 +238,13 @@
       "email": "bhavna.gowda806@example.com",
       "city": "Coimbatore",
       "joined_on": "2024-07-19"
+    },
+    {
+      "full_name": "Suresh Murthy",
+      "phone": "9005150412",
+      "email": null,
+      "city": "Delhi",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -263,6 +270,10 @@
     },
     {
       "source_row": 36,
+      "reason": "missing_contact"
+    },
+    {
+      "source_row": 43,
       "reason": "missing_contact"
     }
   ],

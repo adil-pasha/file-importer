@@ -26,9 +26,9 @@
     "missing_values"
   ],
   "counts": {
-    "rows_in": 42,
-    "accepted": 33,
-    "rejected": 4,
+    "rows_in": 44,
+    "accepted": 34,
+    "rejected": 5,
     "duplicates": 5
   },
   "accepted_rows": [
@@ -262,6 +262,13 @@
       "email": "ramesh.reddy660@example.org",
       "city": "Ahmedabad",
       "joined_on": "2025-07-24"
+    },
+    {
+      "full_name": "Siddharth Gowda",
+      "phone": "9002844474",
+      "email": null,
+      "city": "Nagpur",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -279,6 +286,10 @@
     },
     {
       "source_row": 46,
+      "reason": "missing_contact"
+    },
+    {
+      "source_row": 48,
       "reason": "missing_contact"
     }
   ],

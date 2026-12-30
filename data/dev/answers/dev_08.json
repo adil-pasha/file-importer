@@ -31,9 +31,9 @@
     "utf8_bom"
   ],
   "counts": {
-    "rows_in": 42,
-    "accepted": 31,
-    "rejected": 5,
+    "rows_in": 44,
+    "accepted": 32,
+    "rejected": 6,
     "duplicates": 6
   },
   "accepted_rows": [
@@ -253,6 +253,13 @@
       "email": "jatin.naidu775@example.org",
       "city": "Visakhapatnam",
       "joined_on": "2024-12-30"
+    },
+    {
+      "full_name": "Varun Sharma",
+      "phone": "6007069393",
+      "email": null,
+      "city": "Kochi",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -274,6 +281,10 @@
     },
     {
       "source_row": 41,
+      "reason": "missing_contact"
+    },
+    {
+      "source_row": 46,
       "reason": "missing_contact"
     }
   ],

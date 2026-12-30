@@ -26,9 +26,9 @@
     "missing_values"
   ],
   "counts": {
-    "rows_in": 52,
-    "accepted": 42,
-    "rejected": 5,
+    "rows_in": 54,
+    "accepted": 43,
+    "rejected": 6,
     "duplicates": 5
   },
   "accepted_rows": [
@@ -325,6 +325,13 @@
       "email": "priya.choudhary597@example.com",
       "city": "Bengaluru",
       "joined_on": "2024-10-26"
+    },
+    {
+      "full_name": "Omkar Murthy",
+      "phone": "8002858581",
+      "email": null,
+      "city": "Coimbatore",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -346,6 +353,10 @@
     },
     {
       "source_row": 52,
+      "reason": "missing_contact"
+    },
+    {
+      "source_row": 58,
       "reason": "missing_contact"
     }
   ],

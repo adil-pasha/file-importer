@@ -30,9 +30,9 @@
     "excel_native_dates"
   ],
   "counts": {
-    "rows_in": 42,
-    "accepted": 30,
-    "rejected": 6,
+    "rows_in": 44,
+    "accepted": 31,
+    "rejected": 7,
     "duplicates": 6
   },
   "accepted_rows": [
@@ -245,6 +245,13 @@
       "email": "zoya.saxena418@example.net",
       "city": "Visakhapatnam",
       "joined_on": "2023-01-25"
+    },
+    {
+      "full_name": "Pooja Pillai",
+      "phone": "9006958420",
+      "email": null,
+      "city": "Delhi",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -271,6 +278,10 @@
     {
       "source_row": 40,
       "reason": "missing_name"
+    },
+    {
+      "source_row": 47,
+      "reason": "missing_contact"
     }
   ],
   "duplicate_rows": [

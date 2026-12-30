@@ -29,9 +29,9 @@
     "missing_values"
   ],
   "counts": {
-    "rows_in": 44,
-    "accepted": 39,
-    "rejected": 2,
+    "rows_in": 46,
+    "accepted": 40,
+    "rejected": 3,
     "duplicates": 3
   },
   "accepted_rows": [
@@ -307,6 +307,13 @@
       "email": "esha.saxena510@example.com",
       "city": "Kolkata",
       "joined_on": "2026-05-20"
+    },
+    {
+      "full_name": "Priya Sharma",
+      "phone": "7006654410",
+      "email": null,
+      "city": "Kolkata",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -316,6 +323,10 @@
     },
     {
       "source_row": 28,
+      "reason": "missing_contact"
+    },
+    {
+      "source_row": 46,
       "reason": "missing_contact"
     }
   ],

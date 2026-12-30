@@ -30,9 +30,9 @@
     "utf8_bom"
   ],
   "counts": {
-    "rows_in": 36,
-    "accepted": 27,
-    "rejected": 5,
+    "rows_in": 38,
+    "accepted": 28,
+    "rejected": 6,
     "duplicates": 4
   },
   "accepted_rows": [
@@ -224,6 +224,13 @@
       "email": "siddharth.das965@example.com",
       "city": "Indore",
       "joined_on": "2024-01-31"
+    },
+    {
+      "full_name": "Nikhil Reddy",
+      "phone": "9007888388",
+      "email": null,
+      "city": "Indore",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -245,6 +252,10 @@
     },
     {
       "source_row": 33,
+      "reason": "missing_contact"
+    },
+    {
+      "source_row": 38,
       "reason": "missing_contact"
     }
   ],

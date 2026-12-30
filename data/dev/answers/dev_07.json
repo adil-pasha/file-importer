@@ -29,9 +29,9 @@
     "missing_values"
   ],
   "counts": {
-    "rows_in": 54,
-    "accepted": 43,
-    "rejected": 4,
+    "rows_in": 56,
+    "accepted": 44,
+    "rejected": 5,
     "duplicates": 7
   },
   "accepted_rows": [
@@ -335,6 +335,13 @@
       "email": "omkar.mehta457@example.net",
       "city": "Indore",
       "joined_on": "2024-03-25"
+    },
+    {
+      "full_name": "Zoya Bhat",
+      "phone": "6001550957",
+      "email": null,
+      "city": "Kolkata",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -353,6 +360,10 @@
     {
       "source_row": 26,
       "reason": "missing_name"
+    },
+    {
+      "source_row": 57,
+      "reason": "missing_contact"
     }
   ],
   "duplicate_rows": [

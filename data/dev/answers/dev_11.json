@@ -29,9 +29,9 @@
     "excel_native_dates"
   ],
   "counts": {
-    "rows_in": 51,
-    "accepted": 40,
-    "rejected": 6,
+    "rows_in": 53,
+    "accepted": 41,
+    "rejected": 7,
     "duplicates": 5
   },
   "accepted_rows": [
@@ -314,6 +314,13 @@
       "email": "ramesh.mehta523@example.net",
       "city": "Kolkata",
       "joined_on": "2023-07-22"
+    },
+    {
+      "full_name": "Madhav Menon",
+      "phone": "7000501131",
+      "email": null,
+      "city": "Ahmedabad",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -340,6 +347,10 @@
     {
       "source_row": 26,
       "reason": "missing_name_and_contact"
+    },
+    {
+      "source_row": 53,
+      "reason": "missing_contact"
     }
   ],
   "duplicate_rows": [

@@ -30,9 +30,9 @@
     "excel_native_dates"
   ],
   "counts": {
-    "rows_in": 34,
-    "accepted": 27,
-    "rejected": 3,
+    "rows_in": 36,
+    "accepted": 28,
+    "rejected": 4,
     "duplicates": 4
   },
   "accepted_rows": [
@@ -224,6 +224,13 @@
       "email": "tanvi.menon550@example.com",
       "city": "Delhi",
       "joined_on": "2024-10-15"
+    },
+    {
+      "full_name": "Vidya Reddy",
+      "phone": "9006385584",
+      "email": null,
+      "city": "Bhopal",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -238,6 +245,10 @@
     {
       "source_row": 36,
       "reason": "missing_name_and_contact"
+    },
+    {
+      "source_row": 40,
+      "reason": "missing_contact"
     }
   ],
   "duplicate_rows": [

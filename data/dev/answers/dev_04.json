@@ -30,9 +30,9 @@
     "missing_values"
   ],
   "counts": {
-    "rows_in": 33,
-    "accepted": 26,
-    "rejected": 3,
+    "rows_in": 35,
+    "accepted": 27,
+    "rejected": 4,
     "duplicates": 4
   },
   "accepted_rows": [
@@ -217,6 +217,13 @@
       "email": "lakshmi.mishra430@example.net",
       "city": "Pune",
       "joined_on": "2025-04-27"
+    },
+    {
+      "full_name": "Vamsi Kulkarni",
+      "phone": "9009872116",
+      "email": null,
+      "city": "Nagpur",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -230,6 +237,10 @@
     },
     {
       "source_row": 36,
+      "reason": "missing_contact"
+    },
+    {
+      "source_row": 38,
       "reason": "missing_contact"
     }
   ],

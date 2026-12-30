@@ -28,9 +28,9 @@
     "utf8_bom"
   ],
   "counts": {
-    "rows_in": 46,
-    "accepted": 35,
-    "rejected": 6,
+    "rows_in": 48,
+    "accepted": 36,
+    "rejected": 7,
     "duplicates": 5
   },
   "accepted_rows": [
@@ -278,6 +278,13 @@
       "email": "farhan.kapoor820@example.com",
       "city": "Chennai",
       "joined_on": null
+    },
+    {
+      "full_name": "Tanvi Mishra",
+      "phone": "7007752277",
+      "email": null,
+      "city": "Indore",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -304,6 +311,10 @@
     {
       "source_row": 46,
       "reason": "missing_name"
+    },
+    {
+      "source_row": 48,
+      "reason": "missing_contact"
     }
   ],
   "duplicate_rows": [

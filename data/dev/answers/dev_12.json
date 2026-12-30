@@ -29,9 +29,9 @@
     "missing_values"
   ],
   "counts": {
-    "rows_in": 44,
-    "accepted": 37,
-    "rejected": 2,
+    "rows_in": 46,
+    "accepted": 38,
+    "rejected": 3,
     "duplicates": 5
   },
   "accepted_rows": [
@@ -293,6 +293,13 @@
       "email": "zoya.rao957@example.org",
       "city": "Chennai",
       "joined_on": null
+    },
+    {
+      "full_name": "Sakshi Kulkarni",
+      "phone": "9007227970",
+      "email": null,
+      "city": "Mumbai",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -302,6 +309,10 @@
     },
     {
       "source_row": 44,
+      "reason": "missing_contact"
+    },
+    {
+      "source_row": 47,
       "reason": "missing_contact"
     }
   ],

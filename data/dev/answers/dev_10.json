@@ -30,9 +30,9 @@
     "utf8_bom"
   ],
   "counts": {
-    "rows_in": 39,
-    "accepted": 31,
-    "rejected": 2,
+    "rows_in": 41,
+    "accepted": 32,
+    "rejected": 3,
     "duplicates": 6
   },
   "accepted_rows": [
@@ -252,6 +252,13 @@
       "email": "farhan.saxena251@example.net",
       "city": "Delhi",
       "joined_on": "2026-06-15"
+    },
+    {
+      "full_name": "Nikhil Sharma",
+      "phone": "8009923548",
+      "email": null,
+      "city": "Coimbatore",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -262,6 +269,10 @@
     {
       "source_row": 16,
       "reason": "missing_name"
+    },
+    {
+      "source_row": 45,
+      "reason": "missing_contact"
     }
   ],
   "duplicate_rows": [

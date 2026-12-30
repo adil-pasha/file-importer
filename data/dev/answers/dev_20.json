@@ -31,9 +31,9 @@
     "extra_sheet"
   ],
   "counts": {
-    "rows_in": 46,
-    "accepted": 35,
-    "rejected": 6,
+    "rows_in": 48,
+    "accepted": 36,
+    "rejected": 7,
     "duplicates": 5
   },
   "accepted_rows": [
@@ -281,6 +281,13 @@
       "email": "karthik.reddy349@example.org",
       "city": "Coimbatore",
       "joined_on": "2024-02-22"
+    },
+    {
+      "full_name": "Ishita Rao",
+      "phone": "6008045363",
+      "email": null,
+      "city": "Visakhapatnam",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -307,6 +314,10 @@
     {
       "source_row": 49,
       "reason": "missing_name"
+    },
+    {
+      "source_row": 52,
+      "reason": "missing_contact"
     }
   ],
   "duplicate_rows": [

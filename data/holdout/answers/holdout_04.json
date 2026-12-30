@@ -26,9 +26,9 @@
     "missing_values"
   ],
   "counts": {
-    "rows_in": 51,
-    "accepted": 43,
-    "rejected": 5,
+    "rows_in": 53,
+    "accepted": 44,
+    "rejected": 6,
     "duplicates": 3
   },
   "accepted_rows": [
@@ -332,6 +332,13 @@
       "email": "vikram.naidu703@example.org",
       "city": "Coimbatore",
       "joined_on": "2024-06-06"
+    },
+    {
+      "full_name": "Vikram Mehta",
+      "phone": "8000250250",
+      "email": null,
+      "city": "Indore",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -354,6 +361,10 @@
     {
       "source_row": 39,
       "reason": "missing_name"
+    },
+    {
+      "source_row": 57,
+      "reason": "missing_contact"
     }
   ],
   "duplicate_rows": [

@@ -29,9 +29,9 @@
     "utf8_bom"
   ],
   "counts": {
-    "rows_in": 48,
-    "accepted": 38,
-    "rejected": 5,
+    "rows_in": 50,
+    "accepted": 39,
+    "rejected": 6,
     "duplicates": 5
   },
   "accepted_rows": [
@@ -300,6 +300,13 @@
       "email": "ananya.menon159@example.org",
       "city": "Jaipur",
       "joined_on": "2024-01-22"
+    },
+    {
+      "full_name": "Sneha Shetty",
+      "phone": "8007724643",
+      "email": null,
+      "city": "Vijayawada",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -321,6 +328,10 @@
     },
     {
       "source_row": 39,
+      "reason": "missing_contact"
+    },
+    {
+      "source_row": 52,
       "reason": "missing_contact"
     }
   ],

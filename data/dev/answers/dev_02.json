@@ -29,9 +29,9 @@
     "missing_values"
   ],
   "counts": {
-    "rows_in": 50,
-    "accepted": 43,
-    "rejected": 2,
+    "rows_in": 52,
+    "accepted": 44,
+    "rejected": 3,
     "duplicates": 5
   },
   "accepted_rows": [
@@ -335,6 +335,13 @@
       "email": "vidya.pandey748@example.org",
       "city": "Hyderabad",
       "joined_on": "2025-05-24"
+    },
+    {
+      "full_name": "Lakshmi Gupta",
+      "phone": "8003562702",
+      "email": null,
+      "city": "Ahmedabad",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -345,6 +352,10 @@
     {
       "source_row": 22,
       "reason": "missing_name"
+    },
+    {
+      "source_row": 53,
+      "reason": "missing_contact"
     }
   ],
   "duplicate_rows": [

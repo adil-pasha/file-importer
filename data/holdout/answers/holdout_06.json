@@ -30,9 +30,9 @@
     "excel_native_dates"
   ],
   "counts": {
-    "rows_in": 46,
-    "accepted": 39,
-    "rejected": 3,
+    "rows_in": 48,
+    "accepted": 40,
+    "rejected": 4,
     "duplicates": 4
   },
   "accepted_rows": [
@@ -308,6 +308,13 @@
       "email": "karthik.menon266@example.org",
       "city": "Chennai",
       "joined_on": "2025-10-01"
+    },
+    {
+      "full_name": "Pranav Patel",
+      "phone": "9005775151",
+      "email": null,
+      "city": "Jaipur",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -321,6 +328,10 @@
     },
     {
       "source_row": 41,
+      "reason": "missing_contact"
+    },
+    {
+      "source_row": 49,
       "reason": "missing_contact"
     }
   ],

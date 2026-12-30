@@ -60,6 +60,17 @@ placeholders_cleaned as (
             when email_t is null
                 or lower(email_t) in ('n/a', 'na', 'null', 'none', '-', '--', 'nil', 'tbd', 'nan')
                 then null
+            when not regexp_matches(lower(email_t), '^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$')
+                then null
+            when contains(email_t, '..')
+                or starts_with(split_part(lower(email_t), '@', 1), '.')
+                or ends_with(split_part(lower(email_t), '@', 1), '.')
+                or starts_with(split_part(lower(email_t), '@', 2), '.')
+                or starts_with(split_part(lower(email_t), '@', 2), '-')
+                or ends_with(split_part(lower(email_t), '@', 2), '-')
+                or contains(split_part(lower(email_t), '@', 2), '.-')
+                or contains(split_part(lower(email_t), '@', 2), '-.')
+                then null
             else lower(email_t)
         end as email,
 
@@ -93,10 +104,10 @@ date_classified as (
         case
             when phone_digits_raw is null then null
             when length(phone_digits_raw) = 12 and starts_with(phone_digits_raw, '91')
-                then substr(phone_digits_raw, 3)
+                then case when regexp_matches(substr(phone_digits_raw, 3), '^[6-9]\d{9}$') then substr(phone_digits_raw, 3) else null end
             when length(phone_digits_raw) = 11 and starts_with(phone_digits_raw, '0')
-                then substr(phone_digits_raw, 2)
-            when length(phone_digits_raw) = 10
+                then case when regexp_matches(substr(phone_digits_raw, 2), '^[6-9]\d{9}$') then substr(phone_digits_raw, 2) else null end
+            when regexp_matches(phone_digits_raw, '^[6-9]\d{9}$')
                 then phone_digits_raw
             else null
         end as phone,

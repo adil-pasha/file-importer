@@ -25,9 +25,9 @@
     "missing_values"
   ],
   "counts": {
-    "rows_in": 37,
-    "accepted": 28,
-    "rejected": 3,
+    "rows_in": 39,
+    "accepted": 29,
+    "rejected": 4,
     "duplicates": 6
   },
   "accepted_rows": [
@@ -226,6 +226,13 @@
       "email": "deepak.tiwari626@example.org",
       "city": "Bengaluru",
       "joined_on": "2025-07-21"
+    },
+    {
+      "full_name": "Vikram Sharma",
+      "phone": "6005109104",
+      "email": null,
+      "city": "Vijayawada",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -240,6 +247,10 @@
     {
       "source_row": 31,
       "reason": "missing_name"
+    },
+    {
+      "source_row": 39,
+      "reason": "missing_contact"
     }
   ],
   "duplicate_rows": [

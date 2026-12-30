@@ -28,9 +28,9 @@
     "missing_values"
   ],
   "counts": {
-    "rows_in": 35,
-    "accepted": 26,
-    "rejected": 4,
+    "rows_in": 37,
+    "accepted": 27,
+    "rejected": 5,
     "duplicates": 5
   },
   "accepted_rows": [
@@ -215,6 +215,13 @@
       "email": "aarav.joshi172@example.com",
       "city": null,
       "joined_on": "2025-08-18"
+    },
+    {
+      "full_name": "Aarav Mehta",
+      "phone": "6007913081",
+      "email": null,
+      "city": "Surat",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -233,6 +240,10 @@
     {
       "source_row": 23,
       "reason": "missing_name"
+    },
+    {
+      "source_row": 39,
+      "reason": "missing_contact"
     }
   ],
   "duplicate_rows": [

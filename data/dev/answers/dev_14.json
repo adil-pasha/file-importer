@@ -29,9 +29,9 @@
     "missing_values"
   ],
   "counts": {
-    "rows_in": 51,
-    "accepted": 44,
-    "rejected": 2,
+    "rows_in": 53,
+    "accepted": 45,
+    "rejected": 3,
     "duplicates": 5
   },
   "accepted_rows": [
@@ -342,6 +342,13 @@
       "email": "nisha.choudhary859@example.org",
       "city": "Surat",
       "joined_on": "2025-12-22"
+    },
+    {
+      "full_name": "Bhavna Naidu",
+      "phone": "9004262358",
+      "email": null,
+      "city": "Chennai",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -351,6 +358,10 @@
     },
     {
       "source_row": 40,
+      "reason": "missing_contact"
+    },
+    {
+      "source_row": 56,
       "reason": "missing_contact"
     }
   ],

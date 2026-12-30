@@ -286,6 +286,56 @@ class TestDbtPipeline(unittest.TestCase):
             finally:
                 con.close()
 
+    def test_bad_emails_and_non_6_9_phones_treated_as_missing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_db = Path(tmp) / "contacts.duckdb"
+            con = duckdb.connect(str(tmp_db))
+            con.execute(
+                "CREATE TABLE mapped_customers (_source_file VARCHAR, _source_row INTEGER, full_name VARCHAR, phone VARCHAR, email VARCHAR, city VARCHAR, joined_on VARCHAR)"
+            )
+            sample_rows = [
+                # Both bad -> rejected (missing_contact)
+                ("bad.csv", 2, "Bad Both One", "5551234567", "not-an-email", "Pune", "2025-01-10"),
+                ("bad.csv", 3, "Bad Both Two", "+91 40001 23456", "user@", "Pune", "2025-01-11"),
+                ("bad.csv", 4, "Bad Both Three", "01234567890", "a..b@example.com", "Pune", "2025-01-12"),
+                ("bad.csv", 5, "Bad Both Four", "30012-34567", "foo@bar", "Pune", "2025-01-13"),
+                # Valid phone + bad email -> accepted with email NULL
+                ("bad.csv", 6, "Good Phone Bad Email", "+91 98765 43210", "@example.com", "Mumbai", "2025-01-14"),
+                # Bad phone (starts with 5) + valid email -> accepted with phone NULL
+                ("bad.csv", 7, "Bad Phone Good Email", "5999999999", "valid.user@example.com", "Delhi", "2025-01-15"),
+            ]
+            con.executemany("INSERT INTO mapped_customers VALUES (?, ?, ?, ?, ?, ?, ?)", sample_rows)
+            con.close()
+
+            env = os.environ.copy()
+            env["DBT_DUCKDB_PATH"] = str(tmp_db)
+            proc = subprocess.run(
+                [
+                    sys.executable, "-m", "dbt.cli.main", "build",
+                    "--project-dir", str(DBT_DIR),
+                    "--profiles-dir", str(DBT_DIR),
+                    "--log-path", str(Path(tmp) / "logs"),
+                    "--target-path", str(Path(tmp) / "target"),
+                ],
+                env=env, capture_output=True, text=True, cwd=str(ROOT_DIR),
+            )
+            self.assertEqual(proc.returncode, 0, proc.stdout + "\n" + proc.stderr)
+
+            con = duckdb.connect(str(tmp_db), read_only=True)
+            try:
+                rej = con.execute("SELECT full_name_raw, reject_reason FROM rejected_customers ORDER BY _source_row").fetchall()
+                self.assertEqual(len(rej), 4)
+                self.assertTrue(all(reason == "missing_contact" for _, reason in rej))
+
+                acc = {
+                    r[0]: r[1:]
+                    for r in con.execute("SELECT full_name, phone, email FROM final_customers").fetchall()
+                }
+                self.assertEqual(acc["Good Phone Bad Email"], ("9876543210", None))
+                self.assertEqual(acc["Bad Phone Good Email"], (None, "valid.user@example.com"))
+            finally:
+                con.close()
+
 
 class TestStreamlitAppSmoke(unittest.TestCase):
     def test_app_renders_without_api_key(self) -> None:

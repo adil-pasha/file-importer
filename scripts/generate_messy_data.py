@@ -34,6 +34,23 @@ FIELDS = ("full_name", "phone", "email", "city", "joined_on")
 MISSING_TOKENS_LOWER = {"", "n/a", "na", "null", "none", "-", "--", "nil", "tbd", "nan"}
 PLACEHOLDER_CHOICES = ("", "   ", "N/A", "na", "null", "-", "None")
 INVALID_DATE_CHOICES = ("", "   ", "N/A", "TBD", "-", "not a date")
+INVALID_EMAIL_CHOICES = (
+    "not-an-email",
+    "user@",
+    "@example.com",
+    "foo@bar",
+    "a..b@example.com",
+    "user@.com",
+)
+INVALID_PHONE_CHOICES = (
+    "5551234567",
+    "1234567890",
+    "04009876543",
+    "+91 50001 23456",
+    "30012-34567",
+)
+EMAIL_VALID_RE = re.compile(r"^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$")
+PHONE_VALID_RE = re.compile(r"^[6-9]\d{9}$")
 
 # ---------------------------------------------------------------------------
 # Fake synthetic data pools (no real customer data)
@@ -233,7 +250,20 @@ def normalize_email(value: Any) -> str | None:
     if is_missing_token(value):
         return None
     text = re.sub(r"\s+", "", str(value).strip().lower())
-    return text or None
+    if not text or not EMAIL_VALID_RE.fullmatch(text):
+        return None
+    local, domain = text.split("@", 1)
+    if (
+        ".." in text
+        or local.startswith(".")
+        or local.endswith(".")
+        or domain.startswith((".", "-"))
+        or domain.endswith("-")
+        or ".-" in domain
+        or "-." in domain
+    ):
+        return None
+    return text
 
 
 def normalize_phone(value: Any) -> str | None:
@@ -247,7 +277,7 @@ def normalize_phone(value: Any) -> str | None:
         digits = digits[2:]
     elif len(digits) == 11 and digits.startswith("0"):
         digits = digits[1:]
-    if len(digits) != 10:
+    if not PHONE_VALID_RE.fullmatch(digits):
         return None
     return digits
 
@@ -716,6 +746,59 @@ def build_dataset_rows(
     # Insert from highest index to lowest so earlier indices stay intact
     for insert_pos, pair in sorted(duplicate_insertions, key=lambda x: x[0], reverse=True):
         rendered_pairs.insert(min(insert_pos, len(rendered_pairs)), pair)
+
+    # Inject 2 deterministic rows with badly shaped emails / non-[6-9] phones
+    # using a separate RNG so main headers and existing row layouts stay stable.
+    bad_rng = random.Random(zlib.crc32(profile.file_id.encode("utf-8")) + 202)
+    bad_email_1 = bad_rng.choice(INVALID_EMAIL_CHOICES)
+    bad_phone_1 = bad_rng.choice(INVALID_PHONE_CHOICES)
+    bad_city_1 = bad_rng.choice(CITIES)
+    bad_name_1 = f"{bad_rng.choice(FIRST_NAMES)} {bad_rng.choice(LAST_NAMES)}"
+    while bad_name_1.lower() in used_names:
+        bad_name_1 = f"{bad_rng.choice(FIRST_NAMES)} {bad_rng.choice(LAST_NAMES)}"
+    used_names.add(bad_name_1.lower())
+    raw_bad_1 = {
+        "full_name": bad_name_1,
+        "phone": bad_phone_1,
+        "email": bad_email_1,
+        "city": bad_city_1,
+        "joined_on": "2025-05-14",
+    }
+    canon_bad_1 = {
+        "full_name": normalize_name(bad_name_1),
+        "phone": normalize_phone(bad_phone_1),
+        "email": normalize_email(bad_email_1),
+        "city": normalize_city(bad_city_1),
+        "joined_on": "2025-05-14",
+    }
+
+    bad_email_2 = bad_rng.choice(INVALID_EMAIL_CHOICES)
+    good_phone_2 = bad_rng.choice(PHONE_PREFIXES) + "".join(str(bad_rng.randint(0, 9)) for _ in range(7))
+    while good_phone_2 in used_phones:
+        good_phone_2 = bad_rng.choice(PHONE_PREFIXES) + "".join(str(bad_rng.randint(0, 9)) for _ in range(7))
+    used_phones.add(good_phone_2)
+    bad_city_2 = bad_rng.choice(CITIES)
+    bad_name_2 = f"{bad_rng.choice(FIRST_NAMES)} {bad_rng.choice(LAST_NAMES)}"
+    while bad_name_2.lower() in used_names:
+        bad_name_2 = f"{bad_rng.choice(FIRST_NAMES)} {bad_rng.choice(LAST_NAMES)}"
+    used_names.add(bad_name_2.lower())
+    raw_bad_2 = {
+        "full_name": bad_name_2,
+        "phone": good_phone_2,
+        "email": bad_email_2,
+        "city": bad_city_2,
+        "joined_on": "2025-06-18",
+    }
+    canon_bad_2 = {
+        "full_name": normalize_name(bad_name_2),
+        "phone": normalize_phone(good_phone_2),
+        "email": normalize_email(bad_email_2),
+        "city": normalize_city(bad_city_2),
+        "joined_on": "2025-06-18",
+    }
+
+    rendered_pairs.append((raw_bad_1, canon_bad_1))
+    rendered_pairs.append((raw_bad_2, canon_bad_2))
 
     raw_rows = [p[0] for p in rendered_pairs]
     canonical_rows = [p[1] for p in rendered_pairs]

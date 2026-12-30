@@ -28,9 +28,9 @@
     "excel_native_dates"
   ],
   "counts": {
-    "rows_in": 35,
-    "accepted": 27,
-    "rejected": 5,
+    "rows_in": 37,
+    "accepted": 28,
+    "rejected": 6,
     "duplicates": 3
   },
   "accepted_rows": [
@@ -222,6 +222,13 @@
       "email": "chaitanya.patel70@example.org",
       "city": "Coimbatore",
       "joined_on": "2025-02-10"
+    },
+    {
+      "full_name": "Varun Prasad",
+      "phone": "6001685835",
+      "email": null,
+      "city": "Bengaluru",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -243,6 +250,10 @@
     },
     {
       "source_row": 30,
+      "reason": "missing_contact"
+    },
+    {
+      "source_row": 39,
       "reason": "missing_contact"
     }
   ],

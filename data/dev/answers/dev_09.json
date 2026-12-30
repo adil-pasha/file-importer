@@ -25,9 +25,9 @@
     "missing_values"
   ],
   "counts": {
-    "rows_in": 44,
-    "accepted": 35,
-    "rejected": 4,
+    "rows_in": 46,
+    "accepted": 36,
+    "rejected": 5,
     "duplicates": 5
   },
   "accepted_rows": [
@@ -275,6 +275,13 @@
       "email": "shruti.shetty82@example.org",
       "city": "Coimbatore",
       "joined_on": "2024-09-07"
+    },
+    {
+      "full_name": "Madhav Das",
+      "phone": "9009617161",
+      "email": null,
+      "city": "Bengaluru",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -292,6 +299,10 @@
     },
     {
       "source_row": 37,
+      "reason": "missing_contact"
+    },
+    {
+      "source_row": 49,
       "reason": "missing_contact"
     }
   ],

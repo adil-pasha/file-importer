@@ -30,9 +30,9 @@
     "utf8_bom"
   ],
   "counts": {
-    "rows_in": 52,
-    "accepted": 42,
-    "rejected": 5,
+    "rows_in": 54,
+    "accepted": 43,
+    "rejected": 6,
     "duplicates": 5
   },
   "accepted_rows": [
@@ -329,6 +329,13 @@
       "email": "gauri.kapoor416@example.org",
       "city": "Bhopal",
       "joined_on": "2025-01-24"
+    },
+    {
+      "full_name": "Sneha Nair",
+      "phone": "9004173943",
+      "email": null,
+      "city": "Coimbatore",
+      "joined_on": "2025-06-18"
     }
   ],
   "rejected_rows": [
@@ -350,6 +357,10 @@
     },
     {
       "source_row": 43,
+      "reason": "missing_contact"
+    },
+    {
+      "source_row": 57,
       "reason": "missing_contact"
     }
   ],
